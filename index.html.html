@@ -298,7 +298,7 @@
                     </span>
                     <div>
                         <h2 class="font-heading font-semibold text-base sm:text-lg text-slate-800">ตารางนัดหมายในเวลาราชการ (จันทร์ - ศุกร์)</h2>
-                        <p class="text-xs text-slate-500">ช่วงเช้า 09:00 - 12:00 น. | พักกลางวัน 12:00 - 13:30 น. | ช่วงบ่าย 13:30 - 15:30 น. (เคสละ 1 ชม.)</p>
+                        <p class="text-xs text-slate-500">ช่วงเช้า 09:00 - 12:00 น. | พักกลางวัน 12:00 - 13:30 น. | ช่วงบ่าย 13:30 - 15:30 น. (เคสละ 1 ชม. • รับได้สูงสุด 2 คน/นักกายภาพ/ช่วงเวลา)</p>
                     </div>
                 </div>
                 <div class="flex items-center gap-3 text-xs text-slate-600 no-print">
@@ -1197,27 +1197,46 @@
                     bodyHTML += `<td class="p-2 border-r last:border-r-0 border-slate-200 ${isToday ? 'bg-teal-50/20' : ''} space-y-1.5">`;
 
                     visibleTherapists.forEach(therapist => {
-                        const appt = appointments.find(a =>
+                        const therapistAppts = appointments.filter(a =>
                             a.serviceType === 'regular' &&
                             a.date === iso &&
                             a.timeSlot === slot.id &&
                             a.therapistId === therapist.id
                         );
 
-                        if (appt) {
-                            bodyHTML += `
-                                <div onclick="openEditModal('${appt.id}')" class="cursor-pointer p-2 rounded-xl border ${therapist.border} border-l-4 ${therapist.borderLeft} ${therapist.bgLight} ${therapist.bgHover} transition shadow-2xs group">
-                                    <div class="flex items-center justify-between gap-1 mb-0.5">
-                                        <span class="text-[10px] font-bold px-1.5 py-0.2 rounded ${therapist.badgeBg} ${therapist.badgeText}">${therapist.name}</span>
-                                        <span class="text-[10px] font-mono text-slate-500">HN: ${escapeHTML(appt.hn)}</span>
+                        if (therapistAppts.length > 0) {
+                            bodyHTML += `<div class="space-y-1">`;
+                            therapistAppts.forEach((appt, idx) => {
+                                bodyHTML += `
+                                    <div onclick="openEditModal('${appt.id}')" class="cursor-pointer p-2 rounded-xl border ${therapist.border} border-l-4 ${therapist.borderLeft} ${therapist.bgLight} ${therapist.bgHover} transition shadow-2xs group">
+                                        <div class="flex items-center justify-between gap-1 mb-0.5">
+                                            <span class="text-[10px] font-bold px-1.5 py-0.2 rounded ${therapist.badgeBg} ${therapist.badgeText}">${therapist.name} (${idx + 1}/2)</span>
+                                            <span class="text-[10px] font-mono text-slate-500">HN: ${escapeHTML(appt.hn)}</span>
+                                        </div>
+                                        <div class="font-semibold text-xs text-slate-800 truncate" title="${escapeHTML(appt.patientName)}">${escapeHTML(appt.patientName)}</div>
+                                        <div class="text-[11px] text-slate-600 truncate" title="${escapeHTML(appt.diagnosis)}">${escapeHTML(appt.diagnosis)}</div>
+                                        <div class="text-[10px] text-slate-500 mt-0.5 flex items-center gap-1">
+                                            <i class="fa-solid fa-phone text-[9px]"></i> ${escapeHTML(appt.phone)}
+                                        </div>
                                     </div>
-                                    <div class="font-semibold text-xs text-slate-800 truncate" title="${escapeHTML(appt.patientName)}">${escapeHTML(appt.patientName)}</div>
-                                    <div class="text-[11px] text-slate-600 truncate" title="${escapeHTML(appt.diagnosis)}">${escapeHTML(appt.diagnosis)}</div>
-                                    <div class="text-[10px] text-slate-500 mt-0.5 flex items-center gap-1">
-                                        <i class="fa-solid fa-phone text-[9px]"></i> ${escapeHTML(appt.phone)}
-                                    </div>
-                                </div>
-                            `;
+                                `;
+                            });
+
+                            if (therapistAppts.length < 2) {
+                                bodyHTML += `
+                                    <button onclick="openBookingModal({ serviceType: 'regular', date: '${iso}', timeSlot: '${slot.id}', therapistId: '${therapist.id}' })"
+                                        class="w-full text-left px-2 py-1 rounded-lg border border-dashed ${therapist.border} hover:border-teal-400 hover:bg-teal-50/50 transition flex items-center justify-between group no-print">
+                                        <span class="flex items-center gap-1.5 text-[11px] text-slate-500 group-hover:text-teal-700 font-medium">
+                                            <span class="w-1.5 h-1.5 rounded-full ${therapist.dot} opacity-80"></span>
+                                            ${therapist.name} (ว่างคนที่ 2)
+                                        </span>
+                                        <span class="text-[10px] text-teal-600 font-semibold">
+                                            <i class="fa-solid fa-plus"></i> เพิ่ม
+                                        </span>
+                                    </button>
+                                `;
+                            }
+                            bodyHTML += `</div>`;
                         } else {
                             bodyHTML += `
                                 <button onclick="openBookingModal({ serviceType: 'regular', date: '${iso}', timeSlot: '${slot.id}', therapistId: '${therapist.id}' })"
@@ -1227,7 +1246,7 @@
                                         ${therapist.name}
                                     </span>
                                     <span class="text-[10px] text-slate-300 group-hover:text-teal-600 font-medium">
-                                        <i class="fa-solid fa-plus"></i> ว่าง
+                                        <i class="fa-solid fa-plus"></i> ว่าง (0/2)
                                     </span>
                                 </button>
                                 <div class="hidden print-only text-[10px] text-slate-400 py-1 px-1 border border-dashed border-slate-200 rounded">
@@ -1541,17 +1560,18 @@
                     return;
                 }
             } else {
-                // 3. Validate Regular Hours Double-Booking
-                const conflict = appointments.find(a =>
+                // 3. Validate Regular Hours Limit (รับได้สูงสุด 2 คนต่อนักกายภาพ 1 คน ในช่วงเวลาเดียวกัน)
+                const sameSlotAppts = appointments.filter(a =>
                     a.id !== editId &&
                     a.serviceType === 'regular' &&
                     a.date === date &&
                     a.timeSlot === timeSlot &&
                     a.therapistId === therapistId
                 );
-                if (conflict) {
+                if (sameSlotAppts.length >= 2) {
                     const tName = getTherapistById(therapistId).name;
-                    showFormError(`${tName} มีนัดหมายเวลา ${timeSlot} น. ของ "${conflict.patientName}" อยู่แล้ว กรุณาเลือกเวลาหรือนักกายภาพท่านอื่น`);
+                    const names = sameSlotAppts.map(a => `"${a.patientName}"`).join(' และ ');
+                    showFormError(`${tName} มีนัดหมายเวลา ${timeSlot} น. ครบ 2 คนแล้ว (${names}) กรุณาเลือกเวลาหรือนักกายภาพท่านอื่น`);
                     return;
                 }
             }
