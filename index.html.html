@@ -99,49 +99,6 @@
 </head>
 <body class="min-h-screen flex flex-col">
 
-    <!-- PIN Lock Screen Overlay -->
-    <div id="pinLockOverlay" class="fixed inset-0 z-[100] bg-gradient-to-br from-sky-800 via-teal-700 to-emerald-800 flex items-center justify-center p-4 no-print">
-        <div class="bg-white rounded-3xl shadow-2xl w-full max-w-sm p-6 sm:p-8 text-center modal-enter">
-            <div class="w-16 h-16 rounded-2xl bg-teal-50 text-teal-600 flex items-center justify-center mx-auto mb-4 border border-teal-100 shadow-inner">
-                <i class="fa-solid fa-shield-halved text-3xl"></i>
-            </div>
-            <h2 class="font-heading font-bold text-xl text-slate-800">งานกายภาพบำบัด รพ.จะแนะ</h2>
-            <p class="text-xs text-slate-500 mt-1 mb-6">กรุณากรอกรหัสผ่าน (PIN) เพื่อเข้าใช้งานระบบนัดหมาย</p>
-
-            <form id="pinLoginForm" onsubmit="handlePinSubmit(event)" class="space-y-4">
-                <div>
-                    <input
-                        type="password"
-                        id="pinInput"
-                        inputmode="numeric"
-                        maxlength="12"
-                        required
-                        placeholder="กรอกรหัส PIN"
-                        class="w-full px-4 py-3 rounded-2xl border-2 border-slate-200 text-center font-heading text-xl tracking-[0.35em] focus:outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-200 transition"
-                        autocomplete="off"
-                    >
-                </div>
-
-                <label class="flex items-center justify-center gap-2 text-xs text-slate-600 cursor-pointer select-none">
-                    <input type="checkbox" id="rememberPinCheckbox" class="w-4 h-4 rounded text-teal-600 focus:ring-teal-500 border-slate-300" checked>
-                    <span>จำรหัสผ่านในเครื่องนี้</span>
-                </label>
-
-                <div id="pinErrorMsg" class="hidden p-2.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-600 text-xs font-medium">
-                    รหัสผ่านไม่ถูกต้อง กรุณาลองใหม่อีกครั้ง
-                </div>
-
-                <button type="submit" id="pinSubmitBtn" class="w-full py-3 rounded-2xl bg-gradient-to-r from-teal-600 to-emerald-600 hover:from-teal-700 hover:to-emerald-700 text-white font-heading font-semibold text-sm shadow-md transition flex items-center justify-center gap-2">
-                    <i class="fa-solid fa-unlock-keyhole"></i> เข้าสู่ระบบ
-                </button>
-            </form>
-
-            <p class="text-[11px] text-slate-400 mt-5">
-                รหัสผ่านเริ่มต้น: <span class="font-mono font-semibold text-slate-500">1234</span>
-            </p>
-        </div>
-    </div>
-
     <!-- Top Navigation Header -->
     <header class="bg-gradient-to-r from-sky-700 via-teal-600 to-emerald-600 text-white shadow-md sticky top-0 z-30 no-print">
         <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
@@ -208,10 +165,6 @@
                     <button onclick="openBookingModal()" class="px-3.5 py-2 rounded-xl bg-white text-teal-700 hover:bg-teal-50 font-heading font-semibold text-xs sm:text-sm shadow-sm transition flex items-center gap-1.5">
                         <i class="fa-solid fa-plus"></i>
                         <span>ลงนัดใหม่</span>
-                    </button>
-                    <button onclick="lockScreen()" class="px-2.5 py-2 rounded-xl bg-rose-500/80 hover:bg-rose-600 border border-rose-400/40 text-xs sm:text-sm font-medium transition flex items-center gap-1.5" title="ล็อกหน้าจอ">
-                        <i class="fa-solid fa-lock"></i>
-                        <span class="hidden xl:inline">ล็อกหน้าจอ</span>
                     </button>
                 </div>
             </div>
@@ -775,9 +728,6 @@
         // ==========================================
         // 1. CONFIGURATION & CONSTANTS
         // ==========================================
-        // ตั้งค่ารหัสผ่านเริ่มต้นสำหรับเข้าใช้งานแอป (เปลี่ยนได้ตามต้องการ)
-        const DEFAULT_PIN = "1234";
-
         // วางลิงก์ Google Apps Script Web App URL ที่นี่ เพื่อให้หมอทั้ง 3 คนเชื่อมต่ออัตโนมัติทันทีโดยไม่ต้องตั้งค่าเอง
         // ตัวอย่าง: const DEFAULT_API_URL = "https://script.google.com/macros/s/AKfycb.../exec";
         const DEFAULT_API_URL = "";
@@ -898,7 +848,7 @@
         let pendingDeleteId = null;
 
         // Cloud & Auth State
-        let activePin = '';
+        // Cloud Sync State
         let apiUrl = '';
         let isSyncing = false;
         let autoRefreshTimer = null;
@@ -2463,9 +2413,196 @@
         // ==========================================
         // 12. INITIALIZE APP
         // ==========================================
-        window.addEventListener('DOMContentLoaded', () => {
+        // 11.5 GOOGLE SHEETS SYNC
+        // ==========================================
+        function loadApiUrl() {
+            const savedUrl = localStorage.getItem(API_URL_STORAGE_KEY);
+            apiUrl = (savedUrl !== null ? savedUrl : DEFAULT_API_URL).trim();
+            updateOnlineStatusUI();
+        }
+
+        function updateOnlineStatusUI() {
+            const badge = document.getElementById('onlineStatusBadge');
+            const syncBtn = document.getElementById('manualSyncBtn');
+            const lastLabel = document.getElementById('lastSyncedLabel');
+
+            if (apiUrl) {
+                badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> 🟢 เชื่อมต่อ Google Sheets แล้ว`;
+                syncBtn.classList.remove('hidden');
+                if (lastSyncedTime) {
+                    const timeStr = lastSyncedTime.toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+                    lastLabel.textContent = `(อัปเดตล่าสุด ${timeStr} น.)`;
+                    lastLabel.classList.remove('hidden');
+                }
+            } else {
+                badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-slate-300"></span> ⚪ โหมดในเครื่อง (Offline)`;
+                syncBtn.classList.add('hidden');
+                lastLabel.classList.add('hidden');
+            }
+        }
+
+        function applyCloudData(data) {
+            if (Array.isArray(data.appointments)) {
+                appointments = data.appointments;
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(appointments));
+            }
+            if (Array.isArray(data.patients)) {
+                patients = data.patients;
+                localStorage.setItem(PATIENTS_STORAGE_KEY, JSON.stringify(patients));
+            }
+            if (data.customHolidays) {
+                if (Array.isArray(data.customHolidays)) {
+                    const obj = {};
+                    data.customHolidays.forEach(item => {
+                        if (item && item.date && item.name) obj[item.date] = item.name;
+                    });
+                    customHolidays = obj;
+                } else if (typeof data.customHolidays === 'object') {
+                    customHolidays = data.customHolidays;
+                }
+                localStorage.setItem(CUSTOM_HOLIDAYS_STORAGE_KEY, JSON.stringify(customHolidays));
+            }
+            if (Array.isArray(data.hiddenHolidays)) {
+                hiddenHolidays = data.hiddenHolidays;
+                localStorage.setItem(HIDDEN_HOLIDAYS_STORAGE_KEY, JSON.stringify(hiddenHolidays));
+            }
+            lastSyncedTime = new Date();
+            updateOnlineStatusUI();
+            renderAll();
+        }
+
+        async function fetchFromCloud(silent = false) {
+            if (!apiUrl || isSyncing) return;
+            isSyncing = true;
+            const icon = document.getElementById('syncIcon');
+            if (icon) icon.classList.add('fa-spin');
+
+            try {
+                const res = await fetch(apiUrl);
+                const data = await res.json();
+                if (data.status === 'ok') {
+                    applyCloudData(data);
+                    if (!silent) showToast('อัปเดตข้อมูลจาก Google Sheets เรียบร้อยแล้ว', 'success');
+                }
+            } catch (err) {
+                if (!silent) showToast('ไม่สามารถดึงข้อมูลจาก Google Sheets ได้', 'error');
+            } finally {
+                isSyncing = false;
+                if (icon) icon.classList.remove('fa-spin');
+            }
+        }
+
+        async function syncToCloud() {
+            if (!apiUrl) return;
+            const customHolidaysArray = Object.entries(customHolidays).map(([date, name]) => ({ date, name }));
+            try {
+                const res = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({
+                        action: 'syncAll',
+                        appointments,
+                        patients,
+                        customHolidays: customHolidaysArray,
+                        hiddenHolidays
+                    })
+                });
+                const data = await res.json();
+                if (data.status === 'ok') {
+                    lastSyncedTime = new Date();
+                    updateOnlineStatusUI();
+                } else {
+                    showToast('ซิงค์ข้อมูลขึ้น Google Sheets ไม่สำเร็จ', 'error');
+                }
+            } catch (err) {
+                showToast('บันทึกในเครื่องแล้ว แต่ซิงค์ออนไลน์ไม่สำเร็จ', 'error');
+            }
+        }
+
+        function startAutoRefresh() {
+            if (autoRefreshTimer) clearInterval(autoRefreshTimer);
+            if (!apiUrl) return;
+            autoRefreshTimer = setInterval(() => {
+                if (!document.hidden && apiUrl) {
+                    fetchFromCloud(true);
+                }
+            }, 60000);
+        }
+
+        function openCloudModal() {
+            document.getElementById('cloudUrlInput').value = apiUrl;
+            document.getElementById('cloudTestStatus').classList.add('hidden');
+            document.getElementById('cloudModal').classList.remove('hidden');
+        }
+
+        function closeCloudModal() {
+            document.getElementById('cloudModal').classList.add('hidden');
+        }
+
+        async function testCloudConnection() {
+            const url = document.getElementById('cloudUrlInput').value.trim();
+            const statusBox = document.getElementById('cloudTestStatus');
+            if (!url) {
+                statusBox.className = 'p-3 rounded-xl text-xs font-medium bg-rose-50 border border-rose-200 text-rose-700';
+                statusBox.textContent = 'กรุณาวางลิงก์ Google Apps Script Web App URL ก่อนทดสอบ';
+                statusBox.classList.remove('hidden');
+                return;
+            }
+            statusBox.className = 'p-3 rounded-xl text-xs font-medium bg-sky-50 border border-sky-200 text-sky-700';
+            statusBox.textContent = 'กำลังทดสอบการเชื่อมต่อ...';
+            statusBox.classList.remove('hidden');
+
+            try {
+                const res = await fetch(url);
+                const data = await res.json();
+                if (data.status === 'ok') {
+                    statusBox.className = 'p-3 rounded-xl text-xs font-medium bg-emerald-50 border border-emerald-200 text-emerald-700';
+                    statusBox.textContent = '✅ เชื่อมต่อ Google Sheets สำเร็จ! พร้อมใช้งานออนไลน์';
+                } else {
+                    statusBox.className = 'p-3 rounded-xl text-xs font-medium bg-rose-50 border border-rose-200 text-rose-700';
+                    statusBox.textContent = 'รูปแบบข้อมูลตอบกลับไม่ถูกต้อง กรุณาตรวจสอบโค้ด Apps Script';
+                }
+            } catch (err) {
+                statusBox.className = 'p-3 rounded-xl text-xs font-medium bg-rose-50 border border-rose-200 text-rose-700';
+                statusBox.textContent = '❌ ไม่สามารถเชื่อมต่อได้ กรุณาตรวจสอบลิงก์และสิทธิ์การ Deploy (Anyone)';
+            }
+        }
+
+        function saveCloudSettings() {
+            const url = document.getElementById('cloudUrlInput').value.trim();
+            apiUrl = url;
+            localStorage.setItem(API_URL_STORAGE_KEY, apiUrl);
+            updateOnlineStatusUI();
+            startAutoRefresh();
+            closeCloudModal();
+            if (apiUrl) {
+                showToast('บันทึกการตั้งค่าออนไลน์แล้ว กำลังซิงค์ข้อมูล...', 'success');
+                fetchFromCloud(false);
+            } else {
+                showToast('สลับเป็นโหมดในเครื่อง (Offline) แล้ว', 'info');
+            }
+        }
+
+        function switchToOfflineMode() {
+            document.getElementById('cloudUrlInput').value = '';
+            saveCloudSettings();
+        }
+
+        function initializeApp() {
             loadApiUrl();
-            checkPinSession();
+            loadAppointments();
+            renderAll();
+            if (apiUrl) {
+                fetchFromCloud(true);
+                startAutoRefresh();
+            }
+        }
+
+        // ==========================================
+        // 12. INITIALIZE APP
+        // ==========================================
+        window.addEventListener('DOMContentLoaded', () => {
+            initializeApp();
         });
     </script>
 </body>
