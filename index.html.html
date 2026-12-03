@@ -284,8 +284,8 @@
                         <i class="fa-regular fa-clock"></i>
                     </span>
                     <div>
-                        <h2 class="font-heading font-semibold text-base sm:text-lg text-amber-950">บริการคลินิกนอกเวลา (อังคาร, พุธ, พฤหัสบดี)</h2>
-                        <p class="text-xs text-amber-800/80">เริ่มให้บริการเวลา 16:30 น. เป็นต้นไป • จำกัดจำนวนรับวันละ 4 เคส (จันทร์และศุกร์งดให้บริการ)</p>
+                        <h2 class="font-heading font-semibold text-base sm:text-lg text-slate-800">ตารางนัดหมายในเวลาราชการ (จันทร์ - ศุกร์)</h2>
+                        <p class="text-xs text-slate-500">ช่วงเช้า 09:00-12:00 น. • พักกลางวัน 12:00-13:30 น. • ช่วงบ่าย 13:30-15:30 น. (เคสละ 1 ชม. • รับได้สูงสุด 2 คน/ช่วงเวลา)</p>
                     </div>
                 </div>
                 <div class="flex items-center gap-3 text-xs text-slate-600 no-print">
@@ -313,8 +313,8 @@
                         <i class="fa-solid fa-moon"></i>
                     </span>
                     <div>
-                        <h2 class="font-heading font-semibold text-base sm:text-lg text-amber-950">บริการคลินิกนอกเวลา (จันทร์, อังคาร, พุธ)</h2>
-                        <p class="text-xs text-amber-800/80">เริ่มให้บริการเวลา 16:30 น. เป็นต้นไป • จำกัดจำนวนรับวันละ 4 เคส (พฤหัสบดีและศุกร์งดให้บริการ)</p>
+                        <h2 class="font-heading font-semibold text-base sm:text-lg text-amber-950">บริการคลินิกนอกเวลา (อังคาร, พุธ, พฤหัสบดี)</h2>
+                        <p class="text-xs text-amber-800/80">เริ่มให้บริการเวลา 16:30 น. เป็นต้นไป • จำกัดจำนวนรับวันละ 4 เคส (จันทร์และศุกร์งดให้บริการ)</p>
                     </div>
                 </div>
                 <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 border border-amber-300 text-xs font-semibold">
@@ -337,7 +337,7 @@
     <!-- ==================== MODALS ==================== -->
 
     <!-- 1. Booking / Edit Appointment Modal -->
-    <div id="bookingModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+    <div id="bookingModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
         <div class="bg-white rounded-2xl shadow-2xl w-full max-w-lg overflow-hidden modal-enter my-auto">
             <div id="bookingModalHeader" class="px-6 py-4 bg-gradient-to-r from-teal-600 to-sky-600 text-white flex items-center justify-between">
                 <div class="flex items-center gap-2.5">
@@ -351,6 +351,15 @@
 
             <form id="bookingForm" onsubmit="handleBookingSubmit(event)" class="p-5 sm:p-6 space-y-4">
                 <input type="hidden" id="editApptId">
+
+                <!-- แถบแจ้งเตือนโหมดนัดต่อเนื่อง -->
+                <div id="followUpBanner" class="hidden p-3 rounded-xl bg-sky-50 border border-sky-200 text-sky-900 text-xs flex items-start gap-2.5">
+                    <i class="fa-solid fa-repeat text-sky-600 mt-0.5 text-sm"></i>
+                    <div>
+                        <div class="font-heading font-semibold text-sky-900">โหมดนัดต่อเนื่อง (ใช้ข้อมูลผู้ป่วยเดิมอัตโนมัติ)</div>
+                        <div id="followUpBannerText" class="text-sky-700 mt-0.5">เพียงเลือกวันที่นัดครั้งถัดไปด้านล่าง แล้วกดบันทึกได้เลยครับ</div>
+                    </div>
+                </div>
 
                 <div class="grid grid-cols-2 gap-2 p-1 bg-slate-100 rounded-xl">
                     <button type="button" id="typeBtnRegular" onclick="setFormServiceType('regular')" class="py-2 rounded-lg text-sm font-semibold transition">
@@ -366,6 +375,12 @@
                     <div>
                         <label class="block text-xs font-semibold text-slate-700 mb-1">วันที่นัดหมาย <span class="text-rose-500">*</span></label>
                         <input type="date" id="formDate" required onchange="onFormDateChange()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500">
+                        <div class="flex flex-wrap items-center gap-1 mt-1.5">
+                            <span class="text-[10px] text-slate-400">เลื่อนวันเร็ว:</span>
+                            <button type="button" onclick="shiftFormDate(7)" class="px-2 py-0.5 rounded-md bg-teal-50 hover:bg-teal-100 text-teal-700 border border-teal-200 text-[11px] font-medium transition">+1 สัปดาห์</button>
+                            <button type="button" onclick="shiftFormDate(14)" class="px-2 py-0.5 rounded-md bg-teal-50 hover:bg-teal-100 text-teal-700 border border-teal-200 text-[11px] font-medium transition">+2 สัปดาห์</button>
+                            <button type="button" onclick="shiftFormDate(28)" class="px-2 py-0.5 rounded-md bg-teal-50 hover:bg-teal-100 text-teal-700 border border-teal-200 text-[11px] font-medium transition">+4 สัปดาห์</button>
+                        </div>
                         <p id="formDateWarning" class="hidden text-xs text-rose-600 mt-1 font-medium"></p>
                     </div>
 
@@ -484,10 +499,13 @@
                         </button>
                     </div>
                     <div class="flex items-center gap-2 ml-auto">
-                        <button type="button" onclick="closeBookingModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-medium transition">
+                        <button type="button" onclick="closeBookingModal()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-medium transition">
                             ปิด
                         </button>
-                        <button type="submit" id="saveApptBtn" class="px-5 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-sm font-semibold shadow-sm transition flex items-center gap-1.5">
+                        <button type="button" id="saveAndFollowUpBtn" onclick="submitBookingAndFollowUp()" class="px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition flex items-center gap-1.5" title="บันทึกนัดนี้แล้วเลือกวันที่นัดครั้งถัดไปต่อทันที">
+                            <i class="fa-solid fa-repeat"></i> บันทึก & นัดต่อ
+                        </button>
+                        <button type="submit" id="saveApptBtn" class="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition flex items-center gap-1.5">
                             <i class="fa-solid fa-check"></i> บันทึกนัดหมาย
                         </button>
                     </div>
@@ -497,7 +515,7 @@
     </div>
 
     <!-- 2. Thai Public Holidays + Custom Holidays Modal -->
-    <div id="holidayModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div id="holidayModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="bg-white rounded-2xl shadow-2xl w-full max-w-2xl max-h-[88vh] flex flex-col overflow-hidden modal-enter">
             <div class="px-6 py-4 bg-gradient-to-r from-rose-600 to-rose-500 text-white flex items-center justify-between shrink-0">
                 <div class="flex items-center gap-2.5">
@@ -517,7 +535,7 @@
                 <div class="flex flex-col sm:flex-row gap-2">
                     <input type="date" id="customHolidayDate" required class="px-3 py-2 rounded-xl border border-rose-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-rose-400">
                     <input type="text" id="customHolidayName" required placeholder="ระบุชื่อวันหยุด..." class="flex-1 px-3 py-2 rounded-xl border border-rose-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-rose-400">
-                    <button type="submit" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold shadow-xs transition shrink-0">
+                    <button type="submit" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold shadow-sm transition shrink-0">
                         <i class="fa-solid fa-plus mr-1"></i> เพิ่มวันหยุด
                     </button>
                 </div>
@@ -534,7 +552,7 @@
     </div>
 
     <!-- 3. Patient Directory Modal -->
-    <div id="patientModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div id="patientModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="bg-white rounded-2xl shadow-2xl w-full max-w-3xl max-h-[88vh] flex flex-col overflow-hidden modal-enter">
             <div class="px-6 py-4 bg-gradient-to-r from-teal-700 to-emerald-600 text-white flex items-center justify-between shrink-0">
                 <div class="flex items-center gap-2.5">
@@ -586,7 +604,7 @@
     </div>
 
     <!-- 4. Backup (Export / Import JSON) Modal -->
-    <div id="backupModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div id="backupModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md overflow-hidden modal-enter">
             <div class="px-6 py-4 bg-slate-800 text-white flex items-center justify-between">
                 <div class="flex items-center gap-2.5">
@@ -619,7 +637,7 @@
     </div>
 
     <!-- 5. Cloud Sync Settings Modal (Google Sheets) -->
-    <div id="cloudModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div id="cloudModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="bg-white rounded-2xl shadow-2xl w-full max-w-lg overflow-hidden modal-enter">
             <div class="px-6 py-4 bg-gradient-to-r from-sky-700 to-teal-600 text-white flex items-center justify-between">
                 <div class="flex items-center gap-2.5">
@@ -678,7 +696,7 @@
     </div>
 
     <!-- 6. Confirm Delete Modal -->
-    <div id="confirmDeleteModal" class="hidden fixed inset-0 z-[60] bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div id="confirmDeleteModal" class="hidden fixed inset-0 z-[60] bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="bg-white rounded-2xl shadow-2xl w-full max-w-sm p-6 text-center modal-enter">
             <div class="w-12 h-12 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center mx-auto mb-3">
                 <i class="fa-solid fa-trash-can text-xl"></i>
@@ -702,7 +720,7 @@
         // ==========================================
         // วางลิงก์ Google Apps Script Web App URL ที่นี่ เพื่อให้หมอทั้ง 3 คนเชื่อมต่ออัตโนมัติทันทีโดยไม่ต้องตั้งค่าเอง
         // ตัวอย่าง: const DEFAULT_API_URL = "https://script.google.com/macros/s/AKfycb.../exec";
-        const DEFAULT_API_URL = "https://script.google.com/macros/s/AKfycbwbWkaxqKkSIDG5wxDgzYzWKlFYnSFAIxo7lgdMIGH7Lc_O9dO0m7EG4GF0qj9DpUFIow/exec";
+        const DEFAULT_API_URL = "";
 
         const STORAGE_KEY = 'chanae_hospital_pt_appointments_v1';
         const PATIENTS_STORAGE_KEY = 'chanae_hospital_pt_patients_v1';
@@ -1111,7 +1129,7 @@
                             <span class="font-heading font-bold text-sm sm:text-base mt-0.5 ${holiday ? 'text-rose-700' : 'text-slate-800'}">
                                 ${formatThaiDateShort(date)}
                             </span>
-                            ${holiday ? `<span class="mt-1 px-2 py-0.5 rounded-md bg-rose-600 text-white text-[11px] font-medium leading-tight shadow-xs">${holiday}</span>` : ''}
+                            ${holiday ? `<span class="mt-1 px-2 py-0.5 rounded-md bg-rose-600 text-white text-[11px] font-medium leading-tight shadow-sm">${holiday}</span>` : ''}
                         </div>
                     </th>
                 `;
@@ -1177,15 +1195,18 @@
                             bodyHTML += `<div class="space-y-1">`;
                             therapistAppts.forEach((appt, idx) => {
                                 bodyHTML += `
-                                    <div onclick="openEditModal('${appt.id}')" class="cursor-pointer p-2 rounded-xl border ${therapist.border} border-l-4 ${therapist.borderLeft} ${therapist.bgLight} ${therapist.bgHover} transition shadow-2xs group">
+                                    <div onclick="openEditModal('${appt.id}')" class="cursor-pointer p-2 rounded-xl border ${therapist.border} border-l-4 ${therapist.borderLeft} ${therapist.bgLight} ${therapist.bgHover} transition shadow-sm group">
                                         <div class="flex items-center justify-between gap-1 mb-0.5">
-                                            <span class="text-[10px] font-bold px-1.5 py-0.2 rounded ${therapist.badgeBg} ${therapist.badgeText}">${therapist.name} (${idx + 1}/2)</span>
+                                            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded ${therapist.badgeBg} ${therapist.badgeText}">${therapist.name} (${idx + 1}/2)</span>
                                             <span class="text-[10px] font-mono text-slate-500">HN: ${escapeHTML(appt.hn)}</span>
                                         </div>
                                         <div class="font-semibold text-xs text-slate-800 truncate" title="${escapeHTML(appt.patientName)}">${escapeHTML(appt.patientName)}</div>
                                         <div class="text-[11px] text-slate-600 truncate" title="${escapeHTML(appt.diagnosis)}">${escapeHTML(appt.diagnosis)}</div>
-                                        <div class="text-[10px] text-slate-500 mt-0.5 flex items-center gap-1">
-                                            <i class="fa-solid fa-phone text-[9px]"></i> ${escapeHTML(appt.phone)}
+                                        <div class="text-[10px] text-slate-500 mt-1 flex items-center justify-between gap-1">
+                                            <span class="truncate"><i class="fa-solid fa-phone text-[9px]"></i> ${escapeHTML(appt.phone)}</span>
+                                            <button type="button" onclick="event.stopPropagation(); quickFollowUpById('${appt.id}')" class="no-print shrink-0 px-1.5 py-0.5 rounded-md bg-white/90 hover:bg-teal-600 hover:text-white text-teal-700 border border-teal-200 text-[10px] font-semibold transition flex items-center gap-1 shadow-sm" title="นัดต่อเนื่องครั้งถัดไปโดยใช้ข้อมูลเดิม">
+                                                <i class="fa-regular fa-calendar-plus text-[9px]"></i> นัดต่อ
+                                            </button>
                                         </div>
                                     </div>
                                 `;
@@ -1293,14 +1314,19 @@
                             const therapist = getTherapistById(appt.therapistId);
                             const dimmed = activeFilter !== 'all' && activeFilter !== appt.therapistId ? 'opacity-40' : '';
                             html += `
-                                <div onclick="openEditModal('${appt.id}')" class="cursor-pointer p-2.5 rounded-xl border border-amber-300 border-l-4 border-l-amber-500 bg-amber-50/70 hover:bg-amber-100/70 transition shadow-2xs ${dimmed}">
+                                <div onclick="openEditModal('${appt.id}')" class="cursor-pointer p-2.5 rounded-xl border border-amber-300 border-l-4 border-l-amber-500 bg-amber-50/70 hover:bg-amber-100/70 transition shadow-sm ${dimmed}">
                                     <div class="flex items-center justify-between gap-1 mb-1">
-                                        <span class="text-[10px] font-bold text-amber-900 bg-amber-200/80 px-1.5 py-0.2 rounded">เคสที่ ${slotNum}</span>
-                                        <span class="text-[10px] font-bold px-1.5 py-0.2 rounded ${therapist.badgeBg} ${therapist.badgeText}">${therapist.name}</span>
+                                        <span class="text-[10px] font-bold text-amber-900 bg-amber-200/80 px-1.5 py-0.5 rounded">เคสที่ ${slotNum}</span>
+                                        <span class="text-[10px] font-bold px-1.5 py-0.5 rounded ${therapist.badgeBg} ${therapist.badgeText}">${therapist.name}</span>
                                     </div>
                                     <div class="font-semibold text-xs text-slate-800 truncate">${escapeHTML(appt.patientName)}</div>
                                     <div class="text-[11px] text-slate-600 truncate">HN: ${escapeHTML(appt.hn)} • ${escapeHTML(appt.diagnosis)}</div>
-                                    <div class="text-[10px] text-slate-500 mt-0.5"><i class="fa-solid fa-phone text-[9px] mr-1"></i>${escapeHTML(appt.phone)}</div>
+                                    <div class="text-[10px] text-slate-500 mt-1 flex items-center justify-between gap-1">
+                                        <span class="truncate"><i class="fa-solid fa-phone text-[9px] mr-1"></i>${escapeHTML(appt.phone)}</span>
+                                        <button type="button" onclick="event.stopPropagation(); quickFollowUpById('${appt.id}')" class="no-print shrink-0 px-1.5 py-0.5 rounded-md bg-white/90 hover:bg-amber-600 hover:text-white text-amber-800 border border-amber-300 text-[10px] font-semibold transition flex items-center gap-1 shadow-sm" title="นัดต่อเนื่องครั้งถัดไปโดยใช้ข้อมูลเดิม">
+                                            <i class="fa-regular fa-calendar-plus text-[9px]"></i> นัดต่อ
+                                        </button>
+                                    </div>
                                 </div>
                             `;
                         } else {
@@ -1355,13 +1381,13 @@
             const header = document.getElementById('bookingModalHeader');
 
             if (type === 'regular') {
-                btnReg.className = 'py-2 rounded-lg text-sm font-semibold transition bg-white text-teal-700 shadow-xs';
+                btnReg.className = 'py-2 rounded-lg text-sm font-semibold transition bg-white text-teal-700 shadow-sm';
                 btnAH.className = 'py-2 rounded-lg text-sm font-medium transition text-slate-500 hover:text-slate-700';
                 regWrap.classList.remove('hidden');
                 ahWrap.classList.add('hidden');
                 header.className = 'px-6 py-4 bg-gradient-to-r from-teal-600 to-sky-600 text-white flex items-center justify-between';
             } else {
-                btnAH.className = 'py-2 rounded-lg text-sm font-semibold transition bg-amber-500 text-white shadow-xs';
+                btnAH.className = 'py-2 rounded-lg text-sm font-semibold transition bg-amber-500 text-white shadow-sm';
                 btnReg.className = 'py-2 rounded-lg text-sm font-medium transition text-slate-500 hover:text-slate-700';
                 regWrap.classList.add('hidden');
                 ahWrap.classList.remove('hidden');
@@ -1397,19 +1423,32 @@
         function openBookingModal(prefill = {}) {
             document.getElementById('bookingForm').reset();
             document.getElementById('editApptId').value = '';
-            document.getElementById('bookingModalTitle').textContent = prefill.isFollowUp ? 'ลงนัดต่อเนื่อง (Follow-up)' : 'ลงนัดหมายผู้ป่วยใหม่';
+            document.getElementById('bookingModalTitle').textContent = prefill.isFollowUp ? 'ลงนัดต่อเนื่อง (เลือกวันที่ใหม่)' : 'ลงนัดหมายผู้ป่วยใหม่';
             document.getElementById('deleteApptBtn').classList.add('hidden');
             document.getElementById('followUpApptBtn').classList.add('hidden');
-            document.getElementById('patientLookupWrapper').classList.remove('hidden');
+            document.getElementById('patientLookupWrapper').classList.toggle('hidden', !!prefill.isFollowUp);
             document.getElementById('patientLookupInput').value = '';
             document.getElementById('patientLookupResults').classList.add('hidden');
             document.getElementById('formErrorBox').classList.add('hidden');
+
+            // แสดงแถบแจ้งเตือนเมื่ออยู่ในโหมดนัดต่อเนื่อง
+            const followUpBanner = document.getElementById('followUpBanner');
+            const dateInput = document.getElementById('formDate');
+            if (prefill.isFollowUp && prefill.patientName) {
+                document.getElementById('followUpBannerText').textContent =
+                    `ผู้ป่วย: ${prefill.patientName} (HN: ${prefill.hn || '-'}) — เพียงเลือกวันที่ใหม่แล้วกดบันทึกได้เลยครับ`;
+                followUpBanner.classList.remove('hidden');
+                dateInput.classList.add('ring-2', 'ring-sky-400', 'border-sky-400', 'bg-sky-50/40');
+            } else {
+                followUpBanner.classList.add('hidden');
+                dateInput.classList.remove('ring-2', 'ring-sky-400', 'border-sky-400', 'bg-sky-50/40');
+            }
 
             const serviceType = prefill.serviceType || 'regular';
             setFormServiceType(serviceType);
 
             const defaultDate = prefill.date || formatDateISO(new Date());
-            document.getElementById('formDate').value = defaultDate;
+            dateInput.value = defaultDate;
 
             if (prefill.timeSlot) {
                 document.getElementById('formTimeSlot').value = prefill.timeSlot;
@@ -1430,6 +1469,11 @@
 
             onFormDateChange();
             document.getElementById('bookingModal').classList.remove('hidden');
+
+            // โฟกัสช่องเลือกวันที่ทันทีเมื่อเปิดโหมดนัดต่อเนื่อง
+            if (prefill.isFollowUp) {
+                setTimeout(() => dateInput.focus(), 100);
+            }
         }
 
         function openEditModal(apptId) {
@@ -1441,6 +1485,8 @@
             document.getElementById('deleteApptBtn').classList.remove('hidden');
             document.getElementById('followUpApptBtn').classList.remove('hidden');
             document.getElementById('patientLookupWrapper').classList.add('hidden');
+            document.getElementById('followUpBanner').classList.add('hidden');
+            document.getElementById('formDate').classList.remove('ring-2', 'ring-sky-400', 'border-sky-400', 'bg-sky-50/40');
             document.getElementById('formErrorBox').classList.add('hidden');
 
             setFormServiceType(appt.serviceType);
@@ -1476,6 +1522,24 @@
 
         function handleBookingSubmit(e) {
             e.preventDefault();
+            saveBookingInternal(false);
+        }
+
+        function submitBookingAndFollowUp() {
+            const form = document.getElementById('bookingForm');
+            if (!form.reportValidity()) return;
+            saveBookingInternal(true);
+        }
+
+        function shiftFormDate(days) {
+            const dateInput = document.getElementById('formDate');
+            const baseDate = dateInput.value ? parseDateISO(dateInput.value) : new Date();
+            baseDate.setDate(baseDate.getDate() + days);
+            dateInput.value = formatDateISO(baseDate);
+            onFormDateChange();
+        }
+
+        function saveBookingInternal(continueFollowUp = false) {
             document.getElementById('formErrorBox').classList.add('hidden');
 
             if (apiUrl && !hasLoadedFromCloud) {
@@ -1572,22 +1636,40 @@
             saveAppointments(true);
             currentMonday = getMondayOfWeek(parseDateISO(date));
             renderAll();
-            closeBookingModal();
+
+            if (continueFollowUp) {
+                const nextWeekDate = parseDateISO(date);
+                nextWeekDate.setDate(nextWeekDate.getDate() + 7);
+                openBookingModal({
+                    isFollowUp: true,
+                    serviceType: apptObj.serviceType,
+                    date: formatDateISO(nextWeekDate),
+                    timeSlot: apptObj.timeSlot,
+                    afterHoursSlot: apptObj.afterHoursSlot,
+                    therapistId: apptObj.therapistId,
+                    patientName: apptObj.patientName,
+                    hn: apptObj.hn,
+                    diagnosis: apptObj.diagnosis,
+                    phone: apptObj.phone,
+                    notes: apptObj.notes || ''
+                });
+                showToast('บันทึกแล้ว! เลือกวันที่นัดครั้งถัดไปได้เลยครับ', 'info');
+            } else {
+                closeBookingModal();
+            }
         }
 
-        function triggerFollowUp() {
-            const editId = document.getElementById('editApptId').value;
-            const appt = appointments.find(a => a.id === editId);
+        function quickFollowUpById(apptId) {
+            const appt = appointments.find(a => a.id === apptId);
             if (!appt) return;
 
             const nextWeekDate = parseDateISO(appt.date);
             nextWeekDate.setDate(nextWeekDate.getDate() + 7);
-            const nextWeekISO = formatDateISO(nextWeekDate);
 
             openBookingModal({
                 isFollowUp: true,
                 serviceType: appt.serviceType,
-                date: nextWeekISO,
+                date: formatDateISO(nextWeekDate),
                 timeSlot: appt.timeSlot,
                 afterHoursSlot: appt.afterHoursSlot,
                 therapistId: appt.therapistId,
@@ -1597,7 +1679,13 @@
                 phone: appt.phone,
                 notes: appt.notes || ''
             });
-            showToast('ดึงข้อมูลเดิมสำหรับนัดต่อเนื่องเรียบร้อย (สัปดาห์ถัดไป)', 'info');
+        }
+
+        function triggerFollowUp() {
+            const editId = document.getElementById('editApptId').value;
+            if (!editId) return;
+            quickFollowUpById(editId);
+            showToast('ดึงข้อมูลเดิมสำหรับนัดต่อเนื่องเรียบร้อย เลือกวันที่ใหม่ได้เลยครับ', 'info');
         }
 
         // Autocomplete Patient Lookup in Booking Modal
@@ -1805,7 +1893,7 @@
             Object.entries(tabs).forEach(([key, el]) => {
                 if (!el) return;
                 if (key === activeHolidayTab) {
-                    el.className = 'px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-rose-600 text-white shadow-xs transition';
+                    el.className = 'px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-rose-600 text-white shadow-sm transition';
                 } else {
                     el.className = 'px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 transition';
                 }
@@ -1972,7 +2060,7 @@
             }
 
             container.innerHTML = filtered.map(p => `
-                <div class="p-3.5 rounded-xl bg-white border border-slate-200 hover:border-teal-300 transition flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-2xs">
+                <div class="p-3.5 rounded-xl bg-white border border-slate-200 hover:border-teal-300 transition flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm">
                     <div class="min-w-0">
                         <div class="flex items-center gap-2 flex-wrap">
                             <span class="font-heading font-semibold text-sm text-slate-800">${escapeHTML(p.patientName)}</span>
