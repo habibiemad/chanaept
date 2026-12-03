@@ -284,8 +284,8 @@
                         <i class="fa-regular fa-clock"></i>
                     </span>
                     <div>
-                        <h2 class="font-heading font-semibold text-base sm:text-lg text-slate-800">ตารางนัดหมายในเวลาราชการ (จันทร์ - ศุกร์)</h2>
-                        <p class="text-xs text-slate-500">ช่วงเช้า 09:00 - 12:00 น. | พักกลางวัน 12:00 - 13:30 น. | ช่วงบ่าย 13:30 - 15:30 น. (เคสละ 1 ชม. • รับได้สูงสุด 2 คน/นักกายภาพ/ช่วงเวลา)</p>
+                        <h2 class="font-heading font-semibold text-base sm:text-lg text-amber-950">บริการคลินิกนอกเวลา (อังคาร, พุธ, พฤหัสบดี)</h2>
+                        <p class="text-xs text-amber-800/80">เริ่มให้บริการเวลา 16:30 น. เป็นต้นไป • จำกัดจำนวนรับวันละ 4 เคส (จันทร์และศุกร์งดให้บริการ)</p>
                     </div>
                 </div>
                 <div class="flex items-center gap-3 text-xs text-slate-600 no-print">
@@ -702,7 +702,7 @@
         // ==========================================
         // วางลิงก์ Google Apps Script Web App URL ที่นี่ เพื่อให้หมอทั้ง 3 คนเชื่อมต่ออัตโนมัติทันทีโดยไม่ต้องตั้งค่าเอง
         // ตัวอย่าง: const DEFAULT_API_URL = "https://script.google.com/macros/s/AKfycb.../exec";
-        const DEFAULT_API_URL = "https://script.google.com/macros/s/AKfycbwbWkaxqKkSIDG5wxDgzYzWKlFYnSFAIxo7lgdMIGH7Lc_O9dO0m7EG4GF0qj9DpUFIow/exec";
+        const DEFAULT_API_URL = "";
 
         const STORAGE_KEY = 'chanae_hospital_pt_appointments_v1';
         const PATIENTS_STORAGE_KEY = 'chanae_hospital_pt_patients_v1';
@@ -978,6 +978,8 @@
             const validDays = weekDates.filter(d => !getHolidayName(formatDateISO(d)));
             const day1 = formatDateISO(validDays[0] || weekDates[0]);
             const day2 = formatDateISO(validDays[1] || weekDates[1]);
+            const afterHoursDayObj = weekDates.find((d, i) => i >= 1 && i <= 3 && !getHolidayName(formatDateISO(d))) || weekDates[1];
+            const afterHoursDay = formatDateISO(afterHoursDayObj);
 
             appointments = [
                 {
@@ -1019,7 +1021,7 @@
                 {
                     id: 'sample-4',
                     serviceType: 'after_hours',
-                    date: day1,
+                    date: afterHoursDay,
                     afterHoursSlot: 1,
                     therapistId: 'af',
                     patientName: 'นางฟาตีเมาะ ดอเลาะ',
@@ -1242,7 +1244,7 @@
                 const iso = formatDateISO(date);
                 const isToday = iso === todayISO;
                 const holiday = getHolidayName(iso);
-                const isServiceDay = idx <= 2;
+                const isServiceDay = idx >= 1 && idx <= 3;
 
                 const dayAppts = appointments.filter(a => a.serviceType === 'after_hours' && a.date === iso);
                 const count = dayAppts.length;
@@ -1279,7 +1281,7 @@
                         <div class="flex-1 flex flex-col items-center justify-center py-8 text-center text-slate-400">
                             <i class="fa-regular fa-moon text-xl mb-1.5 opacity-60"></i>
                             <span class="text-xs font-medium">ไม่มีบริการนอกเวลา</span>
-                            <span class="text-[10px] mt-0.5">(เปิดเฉพาะ จ. อ. พ.)</span>
+                            <span class="text-[10px] mt-0.5">(เปิดเฉพาะ อ. พ. พฤ.)</span>
                         </div>
                     `;
                 } else {
@@ -1386,8 +1388,8 @@
             } else if (dayOfWeek === 0 || dayOfWeek === 6) {
                 warningEl.textContent = 'วันเสาร์-อาทิตย์ ปิดทำการ';
                 warningEl.classList.remove('hidden');
-            } else if (serviceType === 'after_hours' && (dayOfWeek === 4 || dayOfWeek === 5)) {
-                warningEl.textContent = 'คลินิกนอกเวลาเปิดเฉพาะวันจันทร์ อังคาร และพุธ เท่านั้น';
+            } else if (serviceType === 'after_hours' && (dayOfWeek === 1 || dayOfWeek === 5)) {
+                warningEl.textContent = 'คลินิกนอกเวลาเปิดเฉพาะวันอังคาร พุธ และพฤหัสบดี เท่านั้น';
                 warningEl.classList.remove('hidden');
             }
         }
@@ -1507,8 +1509,8 @@
             }
 
             if (serviceType === 'after_hours') {
-                if (dayOfWeek === 4 || dayOfWeek === 5) {
-                    showFormError('คลินิกนอกเวลาเปิดให้บริการเฉพาะวันจันทร์ อังคาร และพุธ เท่านั้น');
+                if (dayOfWeek === 1 || dayOfWeek === 5) {
+                    showFormError('คลินิกนอกเวลาเปิดให้บริการเฉพาะวันอังคาร พุธ และพฤหัสบดี เท่านั้น');
                     return;
                 }
                 const slotConflict = appointments.find(a =>
