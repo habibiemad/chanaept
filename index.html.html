@@ -690,7 +690,7 @@
 
                 <div id="cloudTestStatus" class="hidden p-3 rounded-xl text-xs font-medium"></div>
 
-                <!-- Optional: Push Local Data to Cloud (for migrating offline data) -->
+                <!-- Optional: Push Local Data to Cloud -->
                 <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-between gap-2">
                     <div class="text-[11px] text-amber-900">
                         <strong class="block">กรณีเคยคีย์ข้อมูลแบบ Offline ไว้ในเครื่องนี้:</strong>
@@ -741,9 +741,7 @@
         // ==========================================
         // 1. CONFIGURATION & CONSTANTS
         // ==========================================
-        // วางลิงก์ Google Apps Script Web App URL ที่นี่ เพื่อให้หมอทั้ง 3 คนเชื่อมต่ออัตโนมัติทันทีโดยไม่ต้องตั้งค่าเอง
-        // ตัวอย่าง: const DEFAULT_API_URL = "https://script.google.com/macros/s/AKfycb.../exec";
-        const DEFAULT_API_URL = "https://script.google.com/macros/s/AKfycbwbWkaxqKkSIDG5wxDgzYzWKlFYnSFAIxo7lgdMIGH7Lc_O9dO0m7EG4GF0qj9DpUFIow/exec";
+        const DEFAULT_API_URL = "";
 
         const STORAGE_KEY = 'chanae_hospital_pt_appointments_v1';
         const PATIENTS_STORAGE_KEY = 'chanae_hospital_pt_patients_v1';
@@ -1051,8 +1049,8 @@
                     diagnosis: 'Stroke (อัมพฤกษ์ซีกซ้าย)',
                     phone: '081-456-7890',
                     notes: 'ฝึกเดินด้วย Tripod cane นัดต่อเนื่อง',
-                    attended: false,
-                    attendedAt: null
+                    attended: true,
+                    attendedAt: new Date().toISOString()
                 },
                 {
                     id: 'sample-2',
@@ -2338,11 +2336,11 @@
         function escapeHTML(str) {
             if (!str) return '';
             return String(str)
-                .replace(/&/g, '&')
-                .replace(/</g, '<')
-                .replace(/>/g, '>')
-                .replace(/"/g, '"')
-                .replace(/'/g, ''');
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
         }
 
         // ==========================================
