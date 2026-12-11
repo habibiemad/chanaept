@@ -67,10 +67,18 @@
             from { opacity: 0; transform: scale(0.96) translateY(8px); }
             to { opacity: 1; transform: scale(1) translateY(0); }
         }
+        .vertical-text {
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+        }
         @media print {
+            @page {
+                size: landscape;
+                margin: 8mm;
+            }
             body {
                 background: #ffffff !important;
-                font-size: 11px !important;
+                font-size: 10px !important;
             }
             .no-print {
                 display: none !important;
@@ -78,14 +86,15 @@
             .print-only {
                 display: block !important;
             }
-            .print-break-inside-avoid {
-                break-inside: avoid;
+            .print-inline {
+                display: inline !important;
             }
             .shadow-sm, .shadow-md, .shadow-lg {
                 box-shadow: none !important;
             }
             table {
                 width: 100% !important;
+                min-width: 0 !important;
                 border-collapse: collapse !important;
             }
             th, td {
@@ -98,34 +107,34 @@
 
     <!-- Top Navigation Header -->
     <header class="bg-gradient-to-r from-sky-700 via-teal-600 to-emerald-600 text-white shadow-md sticky top-0 z-30 no-print">
-        <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+        <div class="max-w-[1520px] mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
             <!-- Hospital Brand -->
             <div class="flex items-center gap-3">
-                <div class="w-11 h-11 rounded-xl bg-white/20 backdrop-blur-sm flex items-center justify-center border border-white/30 shadow-inner">
-                    <i class="fa-solid fa-hospital-user text-2xl text-white"></i>
+                <div class="w-10 h-10 rounded-xl bg-white/20 backdrop-blur-sm flex items-center justify-center border border-white/30 shadow-inner">
+                    <i class="fa-solid fa-hospital-user text-xl text-white"></i>
                 </div>
                 <div>
-                    <h1 class="font-heading font-bold text-lg sm:text-xl leading-tight tracking-wide">
+                    <h1 class="font-heading font-bold text-base sm:text-lg leading-tight tracking-wide">
                         งานกายภาพบำบัด โรงพยาบาลจะแนะ
                     </h1>
-                    <p class="text-xs sm:text-sm text-teal-100 font-light">
+                    <p class="text-[11px] sm:text-xs text-teal-100 font-light">
                         ระบบนัดหมายผู้ป่วยในเวลาและคลินิกนอกเวลา (จ.-ศ.)
                     </p>
                 </div>
             </div>
 
             <!-- Search & Quick Action Buttons -->
-            <div class="flex flex-wrap items-center gap-2 sm:gap-3 flex-1 justify-end">
+            <div class="flex flex-wrap items-center gap-2 sm:gap-2.5 flex-1 justify-end">
                 <!-- Search Box -->
-                <div class="relative w-full sm:w-64 md:w-72">
+                <div class="relative w-full sm:w-60 md:w-64">
                     <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400">
-                        <i class="fa-solid fa-magnifying-glass text-sm"></i>
+                        <i class="fa-solid fa-magnifying-glass text-xs"></i>
                     </span>
                     <input
                         type="text"
                         id="searchInput"
                         placeholder="ค้นหาชื่อ, HN, โรค, เบอร์โทร..."
-                        class="w-full pl-9 pr-8 py-2 rounded-xl bg-white text-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-teal-300 shadow-sm placeholder:text-slate-400"
+                        class="w-full pl-8 pr-8 py-1.5 rounded-xl bg-white text-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-teal-300 shadow-sm placeholder:text-slate-400"
                         autocomplete="off"
                     >
                     <button id="clearSearchBtn" class="hidden absolute inset-y-0 right-0 pr-2.5 flex items-center text-slate-400 hover:text-slate-600" title="ล้างคำค้นหา">
@@ -135,28 +144,28 @@
                 </div>
 
                 <!-- Action Buttons -->
-                <div class="flex items-center gap-1.5 sm:gap-2">
-                    <button onclick="openPatientModal()" class="px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-xs sm:text-sm font-medium transition flex items-center gap-1.5" title="ทะเบียนผู้ป่วยเดิม">
+                <div class="flex items-center gap-1.5">
+                    <button onclick="openPatientModal()" class="px-2.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-xs sm:text-sm font-medium transition flex items-center gap-1.5" title="ทะเบียนผู้ป่วยเดิม">
                         <i class="fa-solid fa-address-book text-teal-200"></i>
                         <span class="hidden md:inline">ทะเบียนผู้ป่วย</span>
                     </button>
-                    <button onclick="openHolidayModal()" class="px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-xs sm:text-sm font-medium transition flex items-center gap-1.5" title="จัดการวันหยุดราชการและวันหยุดพิเศษ">
+                    <button onclick="openHolidayModal()" class="px-2.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-xs sm:text-sm font-medium transition flex items-center gap-1.5" title="จัดการวันหยุดราชการและวันหยุดพิเศษ">
                         <i class="fa-regular fa-calendar-xmark text-rose-200"></i>
                         <span class="hidden md:inline">วันหยุด</span>
                     </button>
-                    <button onclick="openBackupModal()" class="px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-xs sm:text-sm font-medium transition flex items-center gap-1.5" title="สำรอง / นำเข้าข้อมูล">
+                    <button onclick="openBackupModal()" class="px-2.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-xs sm:text-sm font-medium transition flex items-center gap-1.5" title="สำรอง / นำเข้าข้อมูล">
                         <i class="fa-solid fa-database"></i>
                         <span class="hidden lg:inline">สำรองข้อมูล</span>
                     </button>
-                    <button onclick="openCloudModal()" id="cloudSettingsBtn" class="px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-xs sm:text-sm font-medium transition flex items-center gap-1.5" title="ตั้งค่าการเชื่อมต่อ Google Sheets">
+                    <button onclick="openCloudModal()" id="cloudSettingsBtn" class="px-2.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-xs sm:text-sm font-medium transition flex items-center gap-1.5" title="ตั้งค่าการเชื่อมต่อ Google Sheets">
                         <i class="fa-solid fa-cloud text-sky-200"></i>
                         <span class="hidden lg:inline">ตั้งค่าออนไลน์</span>
                     </button>
-                    <button onclick="window.print()" class="px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-xs sm:text-sm font-medium transition flex items-center gap-1.5" title="พิมพ์ตารางนัดรายสัปดาห์">
+                    <button onclick="window.print()" class="px-2.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-xs sm:text-sm font-medium transition flex items-center gap-1.5" title="พิมพ์ตารางนัดรายสัปดาห์">
                         <i class="fa-solid fa-print"></i>
-                        <span class="hidden lg:inline">พิมพ์ตาราง</span>
+                        <span class="hidden lg:inline">พิมพ์</span>
                     </button>
-                    <button onclick="openBookingModal()" class="px-3.5 py-2 rounded-xl bg-white text-teal-700 hover:bg-teal-50 font-heading font-semibold text-xs sm:text-sm shadow-sm transition flex items-center gap-1.5">
+                    <button onclick="openBookingModal()" class="px-3 py-1.5 rounded-xl bg-white text-teal-700 hover:bg-teal-50 font-heading font-semibold text-xs sm:text-sm shadow-sm transition flex items-center gap-1.5">
                         <i class="fa-solid fa-plus"></i>
                         <span>ลงนัดใหม่</span>
                     </button>
@@ -166,7 +175,7 @@
 
         <!-- Online Sync Status Bar -->
         <div class="bg-slate-900/20 border-t border-white/15">
-            <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-1.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div class="max-w-[1520px] mx-auto px-4 sm:px-6 py-1 flex flex-wrap items-center justify-between gap-2 text-xs">
                 <div class="flex items-center gap-2">
                     <span id="onlineStatusBadge" class="inline-flex items-center gap-1.5 font-medium text-white/95">
                         <span class="w-2 h-2 rounded-full bg-slate-300"></span>
@@ -185,154 +194,139 @@
     </header>
 
     <!-- Print-only Header -->
-    <div class="hidden print-only text-center mb-4 pb-2 border-b-2 border-teal-700">
-        <h1 class="font-heading font-bold text-xl text-slate-900">ตารางนัดหมายงานกายภาพบำบัด โรงพยาบาลจะแนะ</h1>
-        <p id="printWeekRange" class="text-sm text-slate-700 mt-1"></p>
+    <div class="hidden print-only text-center mb-3 pb-2 border-b-2 border-teal-700">
+        <h1 class="font-heading font-bold text-lg text-slate-900">ตารางนัดหมายงานกายภาพบำบัด โรงพยาบาลจะแนะ</h1>
+        <p id="printWeekRange" class="text-xs text-slate-700 mt-0.5"></p>
     </div>
 
     <!-- Main Container -->
-    <main class="max-w-[1440px] w-full mx-auto px-3 sm:px-6 py-5 flex-1 space-y-5">
+    <main class="max-w-[1520px] w-full mx-auto px-3 sm:px-5 py-4 flex-1 space-y-3.5">
 
-        <!-- Weekly Summary Cards -->
-        <section class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 no-print">
-            <div class="bg-white rounded-2xl p-3.5 sm:p-4 shadow-sm border border-slate-200/80 flex items-center gap-3">
-                <div class="w-11 h-11 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center shrink-0">
-                    <i class="fa-solid fa-calendar-check text-xl"></i>
+        <!-- Compact Weekly Summary & Controls Row -->
+        <section class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 no-print">
+            <div class="bg-white rounded-xl px-3.5 py-2.5 shadow-sm border border-slate-200/80 flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-lg bg-teal-50 text-teal-600 flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-calendar-check text-base"></i>
                 </div>
-                <div>
-                    <p class="text-xs text-slate-500 font-medium">เคสรวมสัปดาห์นี้</p>
-                    <p class="font-heading font-bold text-2xl text-slate-800"><span id="statTotal">0</span> <span class="text-xs font-normal text-slate-400">เคส</span></p>
-                </div>
-            </div>
-            <div class="bg-white rounded-2xl p-3.5 sm:p-4 shadow-sm border border-sky-200/80 flex items-center gap-3">
-                <div class="w-11 h-11 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center shrink-0">
-                    <i class="fa-solid fa-user-doctor text-xl"></i>
-                </div>
-                <div>
-                    <p class="text-xs text-sky-700 font-semibold">หมออัฟ</p>
-                    <p class="font-heading font-bold text-2xl text-sky-900"><span id="statAf">0</span> <span class="text-xs font-normal text-slate-400">เคส</span></p>
+                <div class="min-w-0">
+                    <p class="text-[11px] text-slate-500 font-medium truncate">เคสรวมสัปดาห์</p>
+                    <p class="font-heading font-bold text-lg text-slate-800 leading-tight"><span id="statTotal">0</span> <span class="text-[11px] font-normal text-slate-400">เคส</span></p>
                 </div>
             </div>
-            <div class="bg-white rounded-2xl p-3.5 sm:p-4 shadow-sm border border-emerald-200/80 flex items-center gap-3">
-                <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
-                    <i class="fa-solid fa-user-doctor text-xl"></i>
+            <div class="bg-white rounded-xl px-3.5 py-2.5 shadow-sm border border-emerald-300/90 flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-user-check text-base"></i>
                 </div>
-                <div>
-                    <p class="text-xs text-emerald-700 font-semibold">หมอจอห์น</p>
-                    <p class="font-heading font-bold text-2xl text-emerald-900"><span id="statJohn">0</span> <span class="text-xs font-normal text-slate-400">เคส</span></p>
-                </div>
-            </div>
-            <div class="bg-white rounded-2xl p-3.5 sm:p-4 shadow-sm border border-purple-200/80 flex items-center gap-3">
-                <div class="w-11 h-11 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center shrink-0">
-                    <i class="fa-solid fa-user-doctor text-xl"></i>
-                </div>
-                <div>
-                    <p class="text-xs text-purple-700 font-semibold">แบมะ</p>
-                    <p class="font-heading font-bold text-2xl text-purple-900"><span id="statBama">0</span> <span class="text-xs font-normal text-slate-400">เคส</span></p>
+                <div class="min-w-0">
+                    <p class="text-[11px] text-emerald-700 font-semibold truncate">มารับบริการแล้ว</p>
+                    <p class="font-heading font-bold text-lg text-emerald-800 leading-tight"><span id="statAttended">0</span> <span class="text-[11px] font-normal text-slate-400">/ <span id="statAttendedTotal">0</span></span></p>
                 </div>
             </div>
-            <div class="col-span-2 sm:col-span-1 bg-white rounded-2xl p-3.5 sm:p-4 shadow-sm border border-amber-200/80 flex items-center gap-3">
-                <div class="w-11 h-11 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
-                    <i class="fa-solid fa-moon text-xl"></i>
+            <div class="bg-white rounded-xl px-3.5 py-2.5 shadow-sm border border-sky-200/80 flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-lg bg-sky-50 text-sky-600 flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-user-doctor text-base"></i>
                 </div>
-                <div>
-                    <p class="text-xs text-amber-700 font-semibold">คลินิกนอกเวลา</p>
-                    <p class="font-heading font-bold text-2xl text-amber-900"><span id="statAfterHours">0</span> <span class="text-xs font-normal text-slate-400">/ 12 เคส</span></p>
+                <div class="min-w-0">
+                    <p class="text-[11px] text-sky-700 font-semibold truncate">หมออัฟ</p>
+                    <p class="font-heading font-bold text-lg text-sky-900 leading-tight"><span id="statAf">0</span> <span class="text-[11px] font-normal text-slate-400">เคส</span></p>
+                </div>
+            </div>
+            <div class="bg-white rounded-xl px-3.5 py-2.5 shadow-sm border border-emerald-200/80 flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-user-doctor text-base"></i>
+                </div>
+                <div class="min-w-0">
+                    <p class="text-[11px] text-emerald-700 font-semibold truncate">หมอจอห์น</p>
+                    <p class="font-heading font-bold text-lg text-emerald-900 leading-tight"><span id="statJohn">0</span> <span class="text-[11px] font-normal text-slate-400">เคส</span></p>
+                </div>
+            </div>
+            <div class="bg-white rounded-xl px-3.5 py-2.5 shadow-sm border border-purple-200/80 flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-lg bg-purple-50 text-purple-600 flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-user-doctor text-base"></i>
+                </div>
+                <div class="min-w-0">
+                    <p class="text-[11px] text-purple-700 font-semibold truncate">แบมะ</p>
+                    <p class="font-heading font-bold text-lg text-purple-900 leading-tight"><span id="statBama">0</span> <span class="text-[11px] font-normal text-slate-400">เคส</span></p>
+                </div>
+            </div>
+            <div class="bg-white rounded-xl px-3.5 py-2.5 shadow-sm border border-amber-200/80 flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-moon text-base"></i>
+                </div>
+                <div class="min-w-0">
+                    <p class="text-[11px] text-amber-700 font-semibold truncate">นอกเวลา</p>
+                    <p class="font-heading font-bold text-lg text-amber-900 leading-tight"><span id="statAfterHours">0</span> <span class="text-[11px] font-normal text-slate-400">/ 12</span></p>
                 </div>
             </div>
         </section>
 
         <!-- Controls Bar: Week Navigation & Therapist Filter -->
-        <section class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 flex flex-col lg:flex-row items-center justify-between gap-4 no-print">
+        <section class="bg-white rounded-2xl px-4 py-3 shadow-sm border border-slate-200/80 flex flex-col lg:flex-row items-center justify-between gap-3 no-print">
             <div class="flex flex-wrap items-center justify-center gap-2">
-                <button onclick="changeWeek(-1)" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-medium transition flex items-center gap-1.5">
-                    <i class="fa-solid fa-chevron-left text-xs"></i> สัปดาห์ก่อนหน้า
+                <button onclick="changeWeek(-1)" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-medium transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-chevron-left text-xs"></i> สัปดาห์ก่อน
                 </button>
-                <button onclick="goToToday()" class="px-3.5 py-2 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-700 border border-teal-200 text-sm font-semibold transition">
+                <button onclick="goToToday()" class="px-3 py-1.5 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-700 border border-teal-200 text-xs sm:text-sm font-semibold transition">
                     สัปดาห์นี้
                 </button>
-                <button onclick="changeWeek(1)" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-medium transition flex items-center gap-1.5">
+                <button onclick="changeWeek(1)" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-medium transition flex items-center gap-1.5">
                     สัปดาห์ถัดไป <i class="fa-solid fa-chevron-right text-xs"></i>
                 </button>
-                <div class="ml-1 sm:ml-2 px-3.5 py-1.5 rounded-xl bg-slate-50 border border-slate-200">
-                    <span id="weekRangeLabel" class="font-heading font-semibold text-sm sm:text-base text-slate-800"></span>
+                <div class="ml-1 px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200">
+                    <span id="weekRangeLabel" class="font-heading font-semibold text-xs sm:text-sm text-slate-800"></span>
                 </div>
             </div>
 
-            <div class="flex flex-wrap items-center justify-center gap-2">
-                <span class="text-xs font-medium text-slate-500 mr-1"><i class="fa-solid fa-filter mr-1"></i>แสดงตาราง:</span>
-                <button onclick="setTherapistFilter('all')" id="filter-all" class="filter-btn px-3.5 py-1.5 rounded-xl text-sm font-medium transition border">
-                    แสดงทั้งหมด (3 คน)
+            <div class="flex flex-wrap items-center justify-center gap-1.5">
+                <span class="text-xs font-medium text-slate-500 mr-1"><i class="fa-solid fa-filter mr-1"></i>แสดง:</span>
+                <button onclick="setTherapistFilter('all')" id="filter-all" class="filter-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium transition border">
+                    ทั้งหมด (3 คน)
                 </button>
-                <button onclick="setTherapistFilter('af')" id="filter-af" class="filter-btn px-3.5 py-1.5 rounded-xl text-sm font-medium transition border flex items-center gap-1.5">
+                <button onclick="setTherapistFilter('af')" id="filter-af" class="filter-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium transition border flex items-center gap-1.5">
                     <span class="w-2.5 h-2.5 rounded-full bg-sky-500"></span> หมออัฟ
                 </button>
-                <button onclick="setTherapistFilter('john')" id="filter-john" class="filter-btn px-3.5 py-1.5 rounded-xl text-sm font-medium transition border flex items-center gap-1.5">
+                <button onclick="setTherapistFilter('john')" id="filter-john" class="filter-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium transition border flex items-center gap-1.5">
                     <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> หมอจอห์น
                 </button>
-                <button onclick="setTherapistFilter('bama')" id="filter-bama" class="filter-btn px-3.5 py-1.5 rounded-xl text-sm font-medium transition border flex items-center gap-1.5">
+                <button onclick="setTherapistFilter('bama')" id="filter-bama" class="filter-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium transition border flex items-center gap-1.5">
                     <span class="w-2.5 h-2.5 rounded-full bg-purple-500"></span> แบมะ
                 </button>
             </div>
         </section>
 
-        <!-- Regular Hours Weekly Schedule Table -->
+        <!-- Unified Weekly Overview Matrix (Y-Axis = Dates, X-Axis = Time Slots + After-Hours) -->
         <section class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
-            <div class="px-5 py-3.5 bg-gradient-to-r from-slate-50 to-teal-50/40 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
-                <div class="flex items-center gap-2.5">
-                    <span class="w-8 h-8 rounded-lg bg-teal-600 text-white flex items-center justify-center text-sm shadow-sm">
-                        <i class="fa-regular fa-clock"></i>
+            <div class="px-4 sm:px-5 py-2.5 bg-gradient-to-r from-slate-50 to-teal-50/40 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                    <span class="w-7 h-7 rounded-lg bg-teal-600 text-white flex items-center justify-center text-xs shadow-sm">
+                        <i class="fa-solid fa-table-cells"></i>
                     </span>
                     <div>
-                        <h2 class="font-heading font-semibold text-base sm:text-lg text-slate-800">ตารางนัดหมายในเวลาราชการ (จันทร์ - ศุกร์)</h2>
-                        <p class="text-xs text-slate-500">ช่วงเช้า 09:00-12:00 น. • พักกลางวัน 12:00-13:30 น. • ช่วงบ่าย 13:30-15:30 น. (เคสละ 1 ชม. • รับได้สูงสุด 2 คน/ช่วงเวลา)</p>
+                        <h2 class="font-heading font-semibold text-sm sm:text-base text-slate-800">ภาพรวมตารางนัดรายสัปดาห์ (คลิกที่รายชื่อเพื่อดูรายละเอียด/แก้ไข)</h2>
                     </div>
                 </div>
-                <div class="flex items-center gap-3 text-xs text-slate-600 no-print">
-                    <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-sky-100 border border-sky-400 inline-block"></span> หมออัฟ</span>
-                    <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-100 border border-emerald-400 inline-block"></span> หมอจอห์น</span>
-                    <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-purple-100 border border-purple-400 inline-block"></span> แบมะ</span>
-                    <span class="flex items-center gap-1.5 text-emerald-700 font-semibold"><i class="fa-solid fa-circle-check"></i> มารับบริการแล้ว</span>
+                <div class="flex flex-wrap items-center gap-3 text-[11px] text-slate-600 no-print">
+                    <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-sky-500 inline-block"></span> หมออัฟ</span>
+                    <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block"></span> หมอจอห์น</span>
+                    <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-purple-500 inline-block"></span> แบมะ</span>
+                    <span class="flex items-center gap-1 text-emerald-700 font-semibold"><span class="w-3 h-3 rounded bg-emerald-100 border-2 border-emerald-500 inline-block"></span> มาแล้ว</span>
+                    <span class="flex items-center gap-1 text-amber-800 font-semibold"><span class="w-3 h-3 rounded bg-amber-100 border border-amber-400 inline-block"></span> คลินิกนอกเวลา</span>
                 </div>
             </div>
 
             <div class="overflow-x-auto">
-                <table class="w-full min-w-[960px] border-collapse table-fixed">
-                    <thead>
-                        <tr id="scheduleHeaderRow" class="bg-slate-50 border-b border-slate-200"></tr>
-                    </thead>
+                <table class="w-full min-w-[1120px] border-collapse table-fixed">
+                    <thead id="scheduleHeader"></thead>
                     <tbody id="scheduleBody" class="divide-y divide-slate-200"></tbody>
                 </table>
-            </div>
-        </section>
-
-        <!-- After-Hours Clinic Section -->
-        <section class="bg-white rounded-2xl shadow-sm border-2 border-amber-200/90 overflow-hidden print-break-inside-avoid">
-            <div class="px-5 py-3.5 bg-gradient-to-r from-amber-50 via-orange-50/70 to-amber-50 border-b border-amber-200 flex flex-wrap items-center justify-between gap-2">
-                <div class="flex items-center gap-2.5">
-                    <span class="w-8 h-8 rounded-lg bg-amber-500 text-white flex items-center justify-center text-sm shadow-sm">
-                        <i class="fa-solid fa-moon"></i>
-                    </span>
-                    <div>
-                        <h2 class="font-heading font-semibold text-base sm:text-lg text-amber-950">บริการคลินิกนอกเวลา (อังคาร, พุธ, พฤหัสบดี)</h2>
-                        <p class="text-xs text-amber-800/80">เริ่มให้บริการเวลา 16:30 น. เป็นต้นไป • จำกัดจำนวนรับวันละ 4 เคส (จันทร์และศุกร์งดให้บริการ)</p>
-                    </div>
-                </div>
-                <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 border border-amber-300 text-xs font-semibold">
-                    <i class="fa-solid fa-circle-info mr-1"></i>รับวันละ 4 เคส
-                </span>
-            </div>
-
-            <div class="overflow-x-auto">
-                <div id="afterHoursGrid" class="grid grid-cols-5 min-w-[960px] divide-x divide-amber-100"></div>
             </div>
         </section>
 
     </main>
 
     <!-- Footer -->
-    <footer class="bg-white border-t border-slate-200 py-3.5 px-6 text-center text-xs text-slate-500 no-print">
-        งานกายภาพบำบัด โรงพยาบาลจะแนะ จังหวัดนราธิวาส • รองรับการซิงค์ข้อมูลออนไลน์ผ่าน Google Sheets และบันทึกสำรองในเครื่อง
+    <footer class="bg-white border-t border-slate-200 py-3 px-6 text-center text-xs text-slate-500 no-print">
+        งานกายภาพบำบัด โรงพยาบาลจะแนะ จังหวัดนราธิวาส • คลิกปุ่ม <i class="fa-solid fa-check text-emerald-600"></i> เพื่อเช็คอินผู้ป่วย • คลิกที่การ์ดเพื่อดู HN เบอร์โทร หมายเหตุ หรือนัดต่อเนื่อง
     </footer>
 
     <!-- ==================== MODALS ==================== -->
@@ -353,149 +347,152 @@
             <form id="bookingForm" onsubmit="handleBookingSubmit(event)" class="flex flex-col flex-1 min-h-0 overflow-hidden">
                 <div id="bookingFormBody" class="p-5 sm:p-6 space-y-4 overflow-y-auto flex-1">
                     <input type="hidden" id="editApptId">
-                <!-- แถบแจ้งเตือนโหมดนัดต่อเนื่อง -->
-                <div id="followUpBanner" class="hidden p-3 rounded-xl bg-sky-50 border border-sky-200 text-sky-900 text-xs flex items-start gap-2.5">
-                    <i class="fa-solid fa-repeat text-sky-600 mt-0.5 text-sm"></i>
-                    <div>
-                        <div class="font-heading font-semibold text-sky-900">โหมดนัดต่อเนื่อง (ใช้ข้อมูลผู้ป่วยเดิมอัตโนมัติ)</div>
-                        <div id="followUpBannerText" class="text-sky-700 mt-0.5">เพียงเลือกวันที่นัดครั้งถัดไปด้านล่าง แล้วกดบันทึกได้เลยครับ</div>
-                    </div>
-                </div>
 
-                <div class="grid grid-cols-2 gap-2 p-1 bg-slate-100 rounded-xl">
-                    <button type="button" id="typeBtnRegular" onclick="setFormServiceType('regular')" class="py-2 rounded-lg text-sm font-semibold transition">
-                        <i class="fa-regular fa-sun mr-1"></i> ในเวลาราชการ
-                    </button>
-                    <button type="button" id="typeBtnAfterHours" onclick="setFormServiceType('after_hours')" class="py-2 rounded-lg text-sm font-semibold transition">
-                        <i class="fa-solid fa-moon mr-1"></i> คลินิกนอกเวลา
-                    </button>
-                </div>
-                <input type="hidden" id="formServiceType" value="regular">
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1">วันที่นัดหมาย <span class="text-rose-500">*</span></label>
-                        <input type="date" id="formDate" required onchange="onFormDateChange()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500">
-                        <div class="flex flex-wrap items-center gap-1 mt-1.5">
-                            <span class="text-[10px] text-slate-400">เลื่อนวันเร็ว:</span>
-                            <button type="button" onclick="shiftFormDate(7)" class="px-2 py-0.5 rounded-md bg-teal-50 hover:bg-teal-100 text-teal-700 border border-teal-200 text-[11px] font-medium transition">+1 สัปดาห์</button>
-                            <button type="button" onclick="shiftFormDate(14)" class="px-2 py-0.5 rounded-md bg-teal-50 hover:bg-teal-100 text-teal-700 border border-teal-200 text-[11px] font-medium transition">+2 สัปดาห์</button>
-                            <button type="button" onclick="shiftFormDate(28)" class="px-2 py-0.5 rounded-md bg-teal-50 hover:bg-teal-100 text-teal-700 border border-teal-200 text-[11px] font-medium transition">+4 สัปดาห์</button>
-                        </div>
-                        <p id="formDateWarning" class="hidden text-xs text-rose-600 mt-1 font-medium"></p>
-                    </div>
-
-                    <div id="regularSlotWrapper">
-                        <label class="block text-xs font-semibold text-slate-700 mb-1">ช่วงเวลา (1 ชม.) <span class="text-rose-500">*</span></label>
-                        <select id="formTimeSlot" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 bg-white">
-                            <option value="09:00-10:00">09:00 - 10:00 น. (เช้า)</option>
-                            <option value="10:00-11:00">10:00 - 11:00 น. (เช้า)</option>
-                            <option value="11:00-12:00">11:00 - 12:00 น. (เช้า)</option>
-                            <option value="13:30-14:30">13:30 - 14:30 น. (บ่าย)</option>
-                            <option value="14:30-15:30">14:30 - 15:30 น. (บ่าย)</option>
-                        </select>
-                    </div>
-
-                    <div id="afterHoursSlotWrapper" class="hidden">
-                        <label class="block text-xs font-semibold text-amber-800 mb-1">ลำดับเคสนอกเวลา (เริ่ม 16:30 น.) <span class="text-rose-500">*</span></label>
-                        <select id="formAfterHoursSlot" class="w-full px-3 py-2 rounded-xl border border-amber-300 bg-amber-50/40 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
-                            <option value="1">เคสที่ 1 (16:30 น. เป็นต้นไป)</option>
-                            <option value="2">เคสที่ 2 (16:30 น. เป็นต้นไป)</option>
-                            <option value="3">เคสที่ 3 (16:30 น. เป็นต้นไป)</option>
-                            <option value="4">เคสที่ 4 (16:30 น. เป็นต้นไป)</option>
-                        </select>
-                    </div>
-                </div>
-
-                <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1.5">นักกายภาพบำบัดผู้ดูแล <span class="text-rose-500">*</span></label>
-                    <div class="grid grid-cols-3 gap-2">
-                        <label class="cursor-pointer">
-                            <input type="radio" name="formTherapist" value="af" class="peer sr-only" checked>
-                            <div class="p-2.5 rounded-xl border-2 border-slate-200 peer-checked:border-sky-500 peer-checked:bg-sky-50 text-center transition">
-                                <span class="block w-3 h-3 rounded-full bg-sky-500 mx-auto mb-1"></span>
-                                <span class="text-sm font-semibold text-slate-800">หมออัฟ</span>
-                            </div>
-                        </label>
-                        <label class="cursor-pointer">
-                            <input type="radio" name="formTherapist" value="john" class="peer sr-only">
-                            <div class="p-2.5 rounded-xl border-2 border-slate-200 peer-checked:border-emerald-500 peer-checked:bg-emerald-50 text-center transition">
-                                <span class="block w-3 h-3 rounded-full bg-emerald-500 mx-auto mb-1"></span>
-                                <span class="text-sm font-semibold text-slate-800">หมอจอห์น</span>
-                            </div>
-                        </label>
-                        <label class="cursor-pointer">
-                            <input type="radio" name="formTherapist" value="bama" class="peer sr-only">
-                            <div class="p-2.5 rounded-xl border-2 border-slate-200 peer-checked:border-purple-500 peer-checked:bg-purple-50 text-center transition">
-                                <span class="block w-3 h-3 rounded-full bg-purple-500 mx-auto mb-1"></span>
-                                <span class="text-sm font-semibold text-slate-800">แบมะ</span>
-                            </div>
-                        </label>
-                    </div>
-                </div>
-
-                <div id="patientLookupWrapper" class="p-3 rounded-xl bg-teal-50/70 border border-teal-200/80 relative">
-                    <label class="block text-xs font-semibold text-teal-800 mb-1">
-                        <i class="fa-solid fa-user-check mr-1"></i> ดึงข้อมูลผู้ป่วยเดิม (พิมพ์ชื่อ หรือ HN เพื่อไม่ต้องกรอกใหม่)
-                    </label>
-                    <div class="relative">
-                        <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-teal-500">
-                            <i class="fa-solid fa-magnifying-glass text-xs"></i>
-                        </span>
-                        <input type="text" id="patientLookupInput" placeholder="ค้นหาผู้ป่วยที่เคยมารับบริการ..." autocomplete="off"
-                            class="w-full pl-8 pr-3 py-2 rounded-xl bg-white border border-teal-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500">
-                    </div>
-                    <div id="patientLookupResults" class="hidden absolute left-3 right-3 mt-1 bg-white rounded-xl shadow-xl border border-slate-200 max-h-48 overflow-y-auto z-20"></div>
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                    <div class="sm:col-span-2">
-                        <label class="block text-xs font-semibold text-slate-700 mb-1">ชื่อ-นามสกุล ผู้ป่วย <span class="text-rose-500">*</span></label>
-                        <input type="text" id="formPatientName" required placeholder="เช่น นายมะแอ สาและ" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1">เลข HN <span class="text-rose-500">*</span></label>
-                        <input type="text" id="formHN" required placeholder="เช่น 6501234" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500">
-                    </div>
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1">โรค / อาการ <span class="text-rose-500">*</span></label>
-                        <input type="text" id="formDiagnosis" list="diagnosisSuggestions" required placeholder="เช่น Stroke, ปวดหลัง, เข่าเสื่อม" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500">
-                        <datalist id="diagnosisSuggestions">
-                            <option value="Stroke (อัมพฤกษ์/อัมพาต)">
-                            <option value="ปวดหลังส่วนล่าง (Low Back Pain)">
-                            <option value="ข้อเข่าเสื่อม (OA Knee)">
-                            <option value="ไหล่ติด (Frozen Shoulder)">
-                            <option value="หมอนรองกระดูกทับเส้นประสาท">
-                            <option value="ออฟฟิศซินโดรม (Office Syndrome)">
-                            <option value="ฟื้นฟูหลังผ่าตัดกระดูก">
-                            <option value="อัมพาตใบหน้า (Bell's Palsy)">
-                        </datalist>
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1">เบอร์โทรศัพท์ติดต่อ <span class="text-rose-500">*</span></label>
-                        <input type="tel" id="formPhone" required placeholder="เช่น 081-234-5678" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500">
-                    </div>
-                </div>
-
-                <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1">หมายเหตุเพิ่มเติม (ไม่บังคับ)</label>
-                    <textarea id="formNotes" rows="2" placeholder="เช่น ญาติพามาด้วย, ต้องใช้อุปกรณ์ช่วยเดิน, นัดต่อเนื่องครั้งที่ 3" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 resize-none"></textarea>
-                </div>
-
-                <!-- สถานะการมารับบริการ -->
-                <div class="p-3 rounded-xl bg-emerald-50/70 border border-emerald-200 flex items-center justify-between gap-3">
-                    <label for="formAttended" class="flex items-center gap-2.5 cursor-pointer select-none flex-1">
-                        <input type="checkbox" id="formAttended" class="w-5 h-5 rounded-md border-emerald-400 text-emerald-600 focus:ring-emerald-500 cursor-pointer">
+                    <!-- แถบแจ้งเตือนโหมดนัดต่อเนื่อง -->
+                    <div id="followUpBanner" class="hidden p-3 rounded-xl bg-sky-50 border border-sky-200 text-sky-900 text-xs flex items-start gap-2.5">
+                        <i class="fa-solid fa-repeat text-sky-600 mt-0.5 text-sm"></i>
                         <div>
-                            <div class="text-xs sm:text-sm font-semibold text-emerald-900">ผู้ป่วยมารับบริการแล้ว</div>
-                            <div class="text-[11px] text-emerald-700">ติ๊กถูกเพื่อบันทึกว่าผู้ป่วยเข้ารับการทำกายภาพบำบัดเรียบร้อยแล้ว</div>
+                            <div class="font-heading font-semibold text-sky-900">โหมดนัดต่อเนื่อง (ใช้ข้อมูลผู้ป่วยเดิมอัตโนมัติ)</div>
+                            <div id="followUpBannerText" class="text-sky-700 mt-0.5">เพียงเลือกวันที่นัดครั้งถัดไปด้านล่าง แล้วกดบันทึกได้เลยครับ</div>
                         </div>
-                    </label>
-                    <i class="fa-solid fa-user-check text-emerald-600 text-lg"></i>
-                </div>
+                    </div>
+
+                    <!-- สถานะการมารับบริการ -->
+                    <div id="attendedStatusBox" class="p-3 rounded-xl bg-emerald-50/80 border border-emerald-200 flex items-center justify-between gap-3">
+                        <label for="formAttended" class="flex items-center gap-2.5 cursor-pointer select-none flex-1">
+                            <input type="checkbox" id="formAttended" onchange="updateFormAttendedBadge()" class="w-5 h-5 rounded-md border-emerald-400 accent-emerald-600 cursor-pointer shrink-0">
+                            <div>
+                                <div class="text-xs sm:text-sm font-semibold text-emerald-900">ผู้ป่วยมารับบริการแล้ว</div>
+                                <div class="text-[11px] text-emerald-700">ติ๊กถูกเพื่อบันทึกสถานะการเข้ารับบริการ (ซิงค์อัตโนมัติ)</div>
+                            </div>
+                        </label>
+                        <span id="formAttendedPill" class="hidden px-2.5 py-1 rounded-full bg-emerald-600 text-white text-xs font-semibold shrink-0">
+                            <i class="fa-solid fa-check mr-1"></i>มาแล้ว
+                        </span>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2 p-1 bg-slate-100 rounded-xl">
+                        <button type="button" id="typeBtnRegular" onclick="setFormServiceType('regular')" class="py-2 rounded-lg text-sm font-semibold transition">
+                            <i class="fa-regular fa-sun mr-1"></i> ในเวลาราชการ
+                        </button>
+                        <button type="button" id="typeBtnAfterHours" onclick="setFormServiceType('after_hours')" class="py-2 rounded-lg text-sm font-semibold transition">
+                            <i class="fa-solid fa-moon mr-1"></i> คลินิกนอกเวลา
+                        </button>
+                    </div>
+                    <input type="hidden" id="formServiceType" value="regular">
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">วันที่นัดหมาย <span class="text-rose-500">*</span></label>
+                            <input type="date" id="formDate" required onchange="onFormDateChange()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500">
+                            <div class="flex flex-wrap items-center gap-1 mt-1.5">
+                                <span class="text-[10px] text-slate-400">เลื่อนวันเร็ว:</span>
+                                <button type="button" onclick="shiftFormDate(7)" class="px-2 py-0.5 rounded-md bg-teal-50 hover:bg-teal-100 text-teal-700 border border-teal-200 text-[11px] font-medium transition">+1 สัปดาห์</button>
+                                <button type="button" onclick="shiftFormDate(14)" class="px-2 py-0.5 rounded-md bg-teal-50 hover:bg-teal-100 text-teal-700 border border-teal-200 text-[11px] font-medium transition">+2 สัปดาห์</button>
+                                <button type="button" onclick="shiftFormDate(28)" class="px-2 py-0.5 rounded-md bg-teal-50 hover:bg-teal-100 text-teal-700 border border-teal-200 text-[11px] font-medium transition">+4 สัปดาห์</button>
+                            </div>
+                            <p id="formDateWarning" class="hidden text-xs text-rose-600 mt-1 font-medium"></p>
+                        </div>
+
+                        <div id="regularSlotWrapper">
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">ช่วงเวลา (1 ชม.) <span class="text-rose-500">*</span></label>
+                            <select id="formTimeSlot" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 bg-white">
+                                <option value="09:00-10:00">09:00 - 10:00 น. (เช้า)</option>
+                                <option value="10:00-11:00">10:00 - 11:00 น. (เช้า)</option>
+                                <option value="11:00-12:00">11:00 - 12:00 น. (เช้า)</option>
+                                <option value="13:30-14:30">13:30 - 14:30 น. (บ่าย)</option>
+                                <option value="14:30-15:30">14:30 - 15:30 น. (บ่าย)</option>
+                            </select>
+                        </div>
+
+                        <div id="afterHoursSlotWrapper" class="hidden">
+                            <label class="block text-xs font-semibold text-amber-800 mb-1">ลำดับเคสนอกเวลา (เริ่ม 16:30 น.) <span class="text-rose-500">*</span></label>
+                            <select id="formAfterHoursSlot" class="w-full px-3 py-2 rounded-xl border border-amber-300 bg-amber-50/40 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
+                                <option value="1">เคสที่ 1 (16:30 น. เป็นต้นไป)</option>
+                                <option value="2">เคสที่ 2 (16:30 น. เป็นต้นไป)</option>
+                                <option value="3">เคสที่ 3 (16:30 น. เป็นต้นไป)</option>
+                                <option value="4">เคสที่ 4 (16:30 น. เป็นต้นไป)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1.5">นักกายภาพบำบัดผู้ดูแล <span class="text-rose-500">*</span></label>
+                        <div class="grid grid-cols-3 gap-2">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="formTherapist" value="af" class="peer sr-only" checked>
+                                <div class="p-2.5 rounded-xl border-2 border-slate-200 peer-checked:border-sky-500 peer-checked:bg-sky-50 text-center transition">
+                                    <span class="block w-3 h-3 rounded-full bg-sky-500 mx-auto mb-1"></span>
+                                    <span class="text-sm font-semibold text-slate-800">หมออัฟ</span>
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="formTherapist" value="john" class="peer sr-only">
+                                <div class="p-2.5 rounded-xl border-2 border-slate-200 peer-checked:border-emerald-500 peer-checked:bg-emerald-50 text-center transition">
+                                    <span class="block w-3 h-3 rounded-full bg-emerald-500 mx-auto mb-1"></span>
+                                    <span class="text-sm font-semibold text-slate-800">หมอจอห์น</span>
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="formTherapist" value="bama" class="peer sr-only">
+                                <div class="p-2.5 rounded-xl border-2 border-slate-200 peer-checked:border-purple-500 peer-checked:bg-purple-50 text-center transition">
+                                    <span class="block w-3 h-3 rounded-full bg-purple-500 mx-auto mb-1"></span>
+                                    <span class="text-sm font-semibold text-slate-800">แบมะ</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div id="patientLookupWrapper" class="p-3 rounded-xl bg-teal-50/70 border border-teal-200/80 relative">
+                        <label class="block text-xs font-semibold text-teal-800 mb-1">
+                            <i class="fa-solid fa-user-check mr-1"></i> ดึงข้อมูลผู้ป่วยเดิม (พิมพ์ชื่อ หรือ HN เพื่อไม่ต้องกรอกใหม่)
+                        </label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-teal-500">
+                                <i class="fa-solid fa-magnifying-glass text-xs"></i>
+                            </span>
+                            <input type="text" id="patientLookupInput" placeholder="ค้นหาผู้ป่วยที่เคยมารับบริการ..." autocomplete="off"
+                                class="w-full pl-8 pr-3 py-2 rounded-xl bg-white border border-teal-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500">
+                        </div>
+                        <div id="patientLookupResults" class="hidden absolute left-3 right-3 mt-1 bg-white rounded-xl shadow-xl border border-slate-200 max-h-48 overflow-y-auto z-20"></div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div class="sm:col-span-2">
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">ชื่อ-นามสกุล ผู้ป่วย <span class="text-rose-500">*</span></label>
+                            <input type="text" id="formPatientName" required placeholder="เช่น นายมะแอ สาและ" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">เลข HN <span class="text-rose-500">*</span></label>
+                            <input type="text" id="formHN" required placeholder="เช่น 6501234" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">โรค / อาการ <span class="text-rose-500">*</span></label>
+                            <input type="text" id="formDiagnosis" list="diagnosisSuggestions" required placeholder="เช่น Stroke, ปวดหลัง, เข่าเสื่อม" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500">
+                            <datalist id="diagnosisSuggestions">
+                                <option value="Stroke (อัมพฤกษ์/อัมพาต)">
+                                <option value="ปวดหลังส่วนล่าง (Low Back Pain)">
+                                <option value="ข้อเข่าเสื่อม (OA Knee)">
+                                <option value="ไหล่ติด (Frozen Shoulder)">
+                                <option value="หมอนรองกระดูกทับเส้นประสาท">
+                                <option value="ออฟฟิศซินโดรม (Office Syndrome)">
+                                <option value="ฟื้นฟูหลังผ่าตัดกระดูก">
+                                <option value="อัมพาตใบหน้า (Bell's Palsy)">
+                            </datalist>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">เบอร์โทรศัพท์ติดต่อ <span class="text-rose-500">*</span></label>
+                            <input type="tel" id="formPhone" required placeholder="เช่น 081-234-5678" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">หมายเหตุเพิ่มเติม (ไม่บังคับ)</label>
+                        <textarea id="formNotes" rows="2" placeholder="เช่น ญาติพามาด้วย, ต้องใช้อุปกรณ์ช่วยเดิน, นัดต่อเนื่องครั้งที่ 3" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 resize-none"></textarea>
+                    </div>
 
                     <div id="formErrorBox" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-medium flex items-start gap-2">
                         <i class="fa-solid fa-triangle-exclamation mt-0.5"></i>
@@ -681,7 +678,7 @@
 
                 <div id="cloudTestStatus" class="hidden p-3 rounded-xl text-xs font-medium"></div>
 
-                <!-- Optional: Push Local Data to Cloud (for migrating offline data) -->
+                <!-- Optional: Push Local Data to Cloud -->
                 <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-between gap-2">
                     <div class="text-[11px] text-amber-900">
                         <strong class="block">กรณีเคยคีย์ข้อมูลแบบ Offline ไว้ในเครื่องนี้:</strong>
@@ -732,20 +729,21 @@
         // ==========================================
         // 1. CONFIGURATION & CONSTANTS
         // ==========================================
-        // วางลิงก์ Google Apps Script Web App URL ที่นี่ เพื่อให้หมอทั้ง 3 คนเชื่อมต่ออัตโนมัติทันทีโดยไม่ต้องตั้งค่าเอง
-        // ตัวอย่าง: const DEFAULT_API_URL = "https://script.google.com/macros/s/AKfycb.../exec";
-        const DEFAULT_API_URL = "https://script.google.com/macros/s/AKfycbwbWkaxqKkSIDG5wxDgzYzWKlFYnSFAIxo7lgdMIGH7Lc_O9dO0m7EG4GF0qj9DpUFIow/exec";
+        const DEFAULT_API_URL = "";
 
         const STORAGE_KEY = 'chanae_hospital_pt_appointments_v1';
         const PATIENTS_STORAGE_KEY = 'chanae_hospital_pt_patients_v1';
         const CUSTOM_HOLIDAYS_STORAGE_KEY = 'chanae_hospital_pt_custom_holidays_v1';
         const HIDDEN_HOLIDAYS_STORAGE_KEY = 'chanae_hospital_pt_hidden_holidays_v1';
         const API_URL_STORAGE_KEY = 'chanae_hospital_pt_api_url_v1';
+        const ATTENDED_MAP_STORAGE_KEY = 'chanae_hospital_pt_attended_map_v1';
+        const ATTENDED_NOTE_MARKER = '[มาแล้ว]';
 
         const THERAPISTS = [
             {
                 id: 'af',
                 name: 'หมออัฟ',
+                short: 'อัฟ',
                 dot: 'bg-sky-500',
                 border: 'border-sky-200',
                 borderLeft: 'border-l-sky-500',
@@ -757,6 +755,7 @@
             {
                 id: 'john',
                 name: 'หมอจอห์น',
+                short: 'จอห์น',
                 dot: 'bg-emerald-500',
                 border: 'border-emerald-200',
                 borderLeft: 'border-l-emerald-500',
@@ -768,6 +767,7 @@
             {
                 id: 'bama',
                 name: 'แบมะ',
+                short: 'แบมะ',
                 dot: 'bg-purple-500',
                 border: 'border-purple-200',
                 borderLeft: 'border-l-purple-500',
@@ -778,13 +778,15 @@
             }
         ];
 
-        const TIME_SLOTS = [
-            { id: '09:00-10:00', label: '09:00 - 10:00 น.', period: 'morning' },
-            { id: '10:00-11:00', label: '10:00 - 11:00 น.', period: 'morning' },
-            { id: '11:00-12:00', label: '11:00 - 12:00 น.', period: 'morning' },
-            { id: 'lunch', label: '12:00 - 13:30 น.', period: 'lunch' },
-            { id: '13:30-14:30', label: '13:30 - 14:30 น.', period: 'afternoon' },
-            { id: '14:30-15:30', label: '14:30 - 15:30 น.', period: 'afternoon' }
+        const MORNING_SLOTS = [
+            { id: '09:00-10:00', label: '09:00 - 10:00', period: 'morning' },
+            { id: '10:00-11:00', label: '10:00 - 11:00', period: 'morning' },
+            { id: '11:00-12:00', label: '11:00 - 12:00', period: 'morning' }
+        ];
+
+        const AFTERNOON_SLOTS = [
+            { id: '13:30-14:30', label: '13:30 - 14:30', period: 'afternoon' },
+            { id: '14:30-15:30', label: '14:30 - 15:30', period: 'afternoon' }
         ];
 
         const THAI_DAYS = ['อาทิตย์', 'จันทร์', 'อังคาร', 'พุธ', 'พฤหัสบดี', 'ศุกร์', 'เสาร์'];
@@ -844,6 +846,7 @@
         let patients = [];
         let customHolidays = {};
         let hiddenHolidays = [];
+        let attendedMap = {}; // เก็บสถานะมาแล้วสำรองในเครื่อง ป้องกันข้อมูลหายกรณี Google Sheets ไม่มีคอลัมน์ attended
         let currentMonday = getMondayOfWeek(new Date());
         let activeFilter = 'all';
         let activeHolidayTab = '2026';
@@ -852,12 +855,14 @@
         // Cloud Sync State
         let apiUrl = '';
         let isSyncing = false;
-        let hasLoadedFromCloud = false; // ป้องกันไม่ให้ข้อมูลว่าง/เก่าเขียนทับ Google Sheets ก่อนดึงข้อมูลจริงสำเร็จ
+        let isPushingToCloud = false;
+        let lastLocalEditTime = 0;
+        let hasLoadedFromCloud = false;
         let autoRefreshTimer = null;
         let lastSyncedTime = null;
 
         // ==========================================
-        // 3. DATE HELPER FUNCTIONS
+        // 3. DATE & ATTENDANCE HELPER FUNCTIONS
         // ==========================================
         function getMondayOfWeek(date) {
             const d = new Date(date.getFullYear(), date.getMonth(), date.getDate());
@@ -907,16 +912,56 @@
             return THERAPISTS.find(t => t.id === id) || THERAPISTS[0];
         }
 
+        function parseBool(val) {
+            if (typeof val === 'boolean') return val;
+            if (typeof val === 'number') return val === 1;
+            if (typeof val === 'string') {
+                const s = val.trim().toLowerCase();
+                return s === 'true' || s === '1' || s === 'yes' || s === 'มาแล้ว';
+            }
+            return false;
+        }
+
+        function stripAttendedMarker(notes) {
+            if (!notes) return '';
+            return String(notes).replace(/\s*\[มาแล้ว\]\s*/g, ' ').trim();
+        }
+
+        function encodeNotesForCloud(notes, attended) {
+            const clean = stripAttendedMarker(notes);
+            if (!attended) return clean;
+            return clean ? `${clean} ${ATTENDED_NOTE_MARKER}` : ATTENDED_NOTE_MARKER;
+        }
+
+        function saveAttendedMap() {
+            try {
+                localStorage.setItem(ATTENDED_MAP_STORAGE_KEY, JSON.stringify(attendedMap));
+            } catch (e) {}
+        }
+
         // ==========================================
         // 4. STORAGE & SAMPLE DATA (SAFE MODE)
         // ==========================================
         function loadLocalCache() {
             try {
+                const savedAttended = localStorage.getItem(ATTENDED_MAP_STORAGE_KEY);
+                if (savedAttended) {
+                    attendedMap = JSON.parse(savedAttended) || {};
+                }
+
                 const saved = localStorage.getItem(STORAGE_KEY);
                 if (saved) {
-                    appointments = JSON.parse(saved);
+                    appointments = JSON.parse(saved).map(a => {
+                        const rawNotes = a.notes || '';
+                        const hasMarker = rawNotes.includes(ATTENDED_NOTE_MARKER);
+                        const isAttended = parseBool(a.attended) || hasMarker || Boolean(attendedMap[a.id]);
+                        return {
+                            ...a,
+                            notes: stripAttendedMarker(rawNotes),
+                            attended: isAttended
+                        };
+                    });
                 } else if (!apiUrl) {
-                    // สร้างข้อมูลตัวอย่างเฉพาะโหมด Offline ที่ยังไม่เคยมีข้อมูลเท่านั้น (ห้ามซิงค์ขึ้น Cloud)
                     seedSampleData();
                 } else {
                     appointments = [];
@@ -951,7 +996,9 @@
 
         function saveAppointments(shouldSync = true) {
             try {
+                lastLocalEditTime = Date.now();
                 localStorage.setItem(STORAGE_KEY, JSON.stringify(appointments));
+                saveAttendedMap();
                 if (shouldSync && apiUrl) syncToCloud();
             } catch (e) {
                 showToast('ไม่สามารถบันทึกข้อมูลลงเครื่องได้', 'error');
@@ -1024,7 +1071,8 @@
                     hn: '6601425',
                     diagnosis: 'Stroke (อัมพฤกษ์ซีกซ้าย)',
                     phone: '081-456-7890',
-                    notes: 'ฝึกเดินด้วย Tripod cane นัดต่อเนื่อง'
+                    notes: 'ฝึกเดินด้วย Tripod cane นัดต่อเนื่อง',
+                    attended: true
                 },
                 {
                     id: 'sample-2',
@@ -1036,7 +1084,8 @@
                     hn: '6700891',
                     diagnosis: 'ไหล่ติด (Frozen Shoulder)',
                     phone: '089-234-5512',
-                    notes: 'ทำ Ultrasound + ดัดข้อไหล่'
+                    notes: 'ทำ Ultrasound + ดัดข้อไหล่',
+                    attended: false
                 },
                 {
                     id: 'sample-3',
@@ -1048,7 +1097,8 @@
                     hn: '6503310',
                     diagnosis: 'ปวดหลังส่วนล่าง (Low Back Pain)',
                     phone: '086-778-9012',
-                    notes: 'ประคบร้อน + ดึงหลัง'
+                    notes: 'ประคบร้อน + ดึงหลัง',
+                    attended: false
                 },
                 {
                     id: 'sample-4',
@@ -1060,21 +1110,21 @@
                     hn: '6702104',
                     diagnosis: 'ข้อเข่าเสื่อม (OA Knee)',
                     phone: '092-334-1122',
-                    notes: 'คลินิกนอกเวลา ญาติพามาหลังเลิกงาน'
+                    notes: 'คลินิกนอกเวลา ญาติพามาหลังเลิกงาน',
+                    attended: false
                 }
             ];
-            // บันทึกลงเครื่องอย่างเดียว (false = ห้ามส่งขึ้น Google Sheets เด็ดขาด)
+            attendedMap['sample-1'] = true;
             saveAppointments(false);
         }
 
         // ==========================================
-        // 5. RENDERING FUNCTIONS
+        // 5. RENDERING FUNCTIONS (Y-AXIS = DATES, X-AXIS = TIME)
         // ==========================================
         function renderAll() {
             renderFilterButtons();
             renderWeekHeader();
-            renderRegularSchedule();
-            renderAfterHoursSchedule();
+            renderWeeklyMatrix();
             renderStats();
         }
 
@@ -1084,9 +1134,9 @@
                 const btn = document.getElementById(`filter-${id}`);
                 if (!btn) return;
                 if (activeFilter === id) {
-                    btn.className = 'filter-btn px-3.5 py-1.5 rounded-xl text-sm font-semibold transition border flex items-center gap-1.5 bg-teal-600 text-white border-teal-600 shadow-sm';
+                    btn.className = 'filter-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition border flex items-center gap-1.5 bg-teal-600 text-white border-teal-600 shadow-sm';
                 } else {
-                    btn.className = 'filter-btn px-3.5 py-1.5 rounded-xl text-sm font-medium transition border flex items-center gap-1.5 bg-white text-slate-700 border-slate-200 hover:bg-slate-50';
+                    btn.className = 'filter-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium transition border flex items-center gap-1.5 bg-white text-slate-700 border-slate-200 hover:bg-slate-50';
                 }
             });
         }
@@ -1103,177 +1153,271 @@
         function renderStats() {
             const weekDates = getWeekDates(currentMonday).map(formatDateISO);
             const weekAppts = appointments.filter(a => weekDates.includes(a.date));
+            const attendedCount = weekAppts.filter(a => Boolean(a.attended)).length;
 
             document.getElementById('statTotal').textContent = weekAppts.length;
+            document.getElementById('statAttended').textContent = attendedCount;
+            document.getElementById('statAttendedTotal').textContent = weekAppts.length;
             document.getElementById('statAf').textContent = weekAppts.filter(a => a.therapistId === 'af').length;
             document.getElementById('statJohn').textContent = weekAppts.filter(a => a.therapistId === 'john').length;
             document.getElementById('statBama').textContent = weekAppts.filter(a => a.therapistId === 'bama').length;
             document.getElementById('statAfterHours').textContent = weekAppts.filter(a => a.serviceType === 'after_hours').length;
         }
 
-        function renderRegularSchedule() {
+        function buildCompactApptCard(appt, isAfterHours = false) {
+            const therapist = getTherapistById(appt.therapistId);
+            const isAttended = Boolean(appt.attended);
+            const tooltip = `${appt.patientName} | HN: ${appt.hn} | ${appt.diagnosis} | โทร: ${appt.phone} | ${therapist.name}${appt.notes ? ' | หมายเหตุ: ' + appt.notes : ''}`;
+
+            let cardClasses = '';
+            if (isAttended) {
+                cardClasses = 'border-2 border-emerald-500 bg-emerald-50/90 hover:bg-emerald-100/80 shadow-sm';
+            } else if (isAfterHours) {
+                cardClasses = `border border-amber-300 border-l-4 border-l-amber-500 bg-amber-50/70 hover:bg-amber-100/70`;
+            } else {
+                cardClasses = `border ${therapist.border} border-l-4 ${therapist.borderLeft} ${therapist.bgLight} ${therapist.bgHover}`;
+            }
+
+            const checkBtnClasses = isAttended
+                ? 'bg-emerald-600 text-white border-emerald-600 hover:bg-emerald-700'
+                : 'bg-white/90 text-slate-400 border-slate-300 hover:border-emerald-500 hover:text-emerald-600 hover:bg-emerald-50';
+
+            const prefixBadge = isAfterHours
+                ? `<span class="text-[9px] font-bold px-1 py-0.2 rounded bg-amber-200/80 text-amber-900 shrink-0">#${appt.afterHoursSlot}</span>`
+                : `<span class="w-2 h-2 rounded-full ${therapist.dot} shrink-0" title="${therapist.name}"></span>`;
+
+            return `
+                <div onclick="openEditModal('${appt.id}')" title="${escapeHTML(tooltip)}"
+                    class="cursor-pointer px-2 py-1.5 rounded-lg ${cardClasses} transition group flex items-center justify-between gap-1.5">
+                    <div class="min-w-0 flex-1">
+                        <div class="flex items-center gap-1 min-w-0">
+                            ${prefixBadge}
+                            <span class="font-semibold text-xs text-slate-800 truncate">${escapeHTML(appt.patientName)}</span>
+                            ${isAttended ? '<span class="hidden print-inline text-[9px] font-bold text-emerald-700 ml-0.5">[มาแล้ว]</span>' : ''}
+                        </div>
+                        <div class="flex items-center gap-1 mt-0.5 min-w-0">
+                            <span class="text-[10px] font-semibold px-1 rounded ${therapist.badgeBg} ${therapist.badgeText} shrink-0">${therapist.short}</span>
+                            <span class="text-[10px] text-slate-500 truncate">${escapeHTML(appt.diagnosis)}</span>
+                        </div>
+                    </div>
+                    <button type="button" onclick="event.stopPropagation(); toggleAttendedStatus('${appt.id}')"
+                        class="no-print shrink-0 w-6 h-6 rounded-md border ${checkBtnClasses} flex items-center justify-center transition shadow-sm"
+                        title="${isAttended ? 'มารับบริการแล้ว (คลิกเพื่อยกเลิก)' : 'คลิกเพื่อบันทึกว่ามารับบริการแล้ว'}">
+                        <i class="fa-solid fa-check text-[11px]"></i>
+                    </button>
+                </div>
+            `;
+        }
+
+        function renderWeeklyMatrix() {
             const weekDates = getWeekDates(currentMonday);
             const todayISO = formatDateISO(new Date());
             const visibleTherapists = activeFilter === 'all' ? THERAPISTS : THERAPISTS.filter(t => t.id === activeFilter);
+            const maxSlotCapacity = visibleTherapists.length * 2;
 
-            const headerRow = document.getElementById('scheduleHeaderRow');
-            let headerHTML = `<th class="w-32 sm:w-36 p-3 text-left text-xs font-heading font-semibold text-slate-500 uppercase tracking-wider border-r border-slate-200 bg-slate-50">เวลา</th>`;
-
-            weekDates.forEach(date => {
-                const iso = formatDateISO(date);
-                const isToday = iso === todayISO;
-                const holiday = getHolidayName(iso);
-
-                let thClasses = 'p-3 text-center border-r last:border-r-0 border-slate-200 ';
-                if (holiday) {
-                    thClasses += 'bg-rose-50/90';
-                } else if (isToday) {
-                    thClasses += 'bg-teal-50/90 ring-2 ring-inset ring-teal-400';
-                } else {
-                    thClasses += 'bg-slate-50';
-                }
-
-                headerHTML += `
-                    <th class="${thClasses}">
-                        <div class="flex flex-col items-center">
-                            <span class="text-xs font-semibold ${holiday ? 'text-rose-600' : isToday ? 'text-teal-700' : 'text-slate-500'}">
-                                วัน${THAI_DAYS[date.getDay()]}
-                                ${isToday ? '<span class="ml-1 px-1.5 py-0.5 rounded-full bg-teal-600 text-white text-[10px]">วันนี้</span>' : ''}
-                            </span>
-                            <span class="font-heading font-bold text-sm sm:text-base mt-0.5 ${holiday ? 'text-rose-700' : 'text-slate-800'}">
-                                ${formatThaiDateShort(date)}
-                            </span>
-                            ${holiday ? `<span class="mt-1 px-2 py-0.5 rounded-md bg-rose-600 text-white text-[11px] font-medium leading-tight shadow-sm">${holiday}</span>` : ''}
+            // 1. Render Header (X-Axis = Time Slots + Lunch Divider + After-Hours)
+            const thead = document.getElementById('scheduleHeader');
+            let headerHTML = `
+                <tr class="text-[11px] font-heading font-semibold uppercase tracking-wide border-b border-slate-200">
+                    <th rowspan="2" class="w-36 p-2.5 text-left bg-slate-100/90 text-slate-700 border-r border-slate-200 align-middle">
+                        <div class="flex items-center gap-1.5">
+                            <i class="fa-regular fa-calendar text-teal-600"></i>
+                            <span>วัน / วันที่</span>
                         </div>
+                        <div class="text-[10px] font-normal text-slate-400 normal-case mt-0.5">จันทร์ - ศุกร์</div>
                     </th>
-                `;
-            });
-            headerRow.innerHTML = headerHTML;
+                    <th colspan="3" class="py-1.5 px-2 text-center bg-sky-50/90 text-sky-800 border-r border-slate-200">
+                        <i class="fa-regular fa-sun mr-1 text-sky-500"></i>ช่วงเช้า (09:00 - 12:00 น.)
+                    </th>
+                    <th rowspan="2" class="w-7 p-1 text-center bg-slate-100 text-slate-400 border-r border-slate-200 align-middle" title="พักกลางวัน 12:00 - 13:30 น.">
+                        <div class="vertical-text mx-auto text-[10px] font-medium tracking-wider py-1">พักเที่ยง</div>
+                    </th>
+                    <th colspan="2" class="py-1.5 px-2 text-center bg-teal-50/90 text-teal-800 border-r border-slate-200">
+                        <i class="fa-solid fa-cloud-sun mr-1 text-teal-500"></i>ช่วงบ่าย (13:30 - 15:30 น.)
+                    </th>
+                    <th class="py-1.5 px-2 text-center bg-amber-50 text-amber-900 w-52">
+                        <i class="fa-solid fa-moon mr-1 text-amber-500"></i>คลินิกนอกเวลา (16:30+)
+                    </th>
+                </tr>
+                <tr class="bg-slate-50 border-b-2 border-slate-200 text-xs font-heading font-semibold text-slate-700">
+            `;
 
+            MORNING_SLOTS.forEach(s => {
+                headerHTML += `<th class="py-2 px-2 text-center border-r border-slate-200">${s.label} น.</th>`;
+            });
+            AFTERNOON_SLOTS.forEach(s => {
+                headerHTML += `<th class="py-2 px-2 text-center border-r border-slate-200">${s.label} น.</th>`;
+            });
+            headerHTML += `<th class="py-2 px-2 text-center bg-amber-50/60 text-amber-900">อ. / พ. / พฤ. (4 เคส/วัน)</th>`;
+            headerHTML += `</tr>`;
+            thead.innerHTML = headerHTML;
+
+            // 2. Render Body (Y-Axis = Days Mon -> Fri)
             const tbody = document.getElementById('scheduleBody');
             let bodyHTML = '';
 
-            TIME_SLOTS.forEach(slot => {
-                if (slot.period === 'lunch') {
-                    bodyHTML += `
-                        <tr class="bg-slate-100/80">
-                            <td class="p-2.5 text-center border-r border-slate-200">
-                                <span class="font-heading font-semibold text-xs text-slate-500">${slot.label}</span>
-                            </td>
-                            <td colspan="5" class="p-2.5 text-center text-xs font-medium text-slate-500 tracking-wide">
-                                <i class="fa-solid fa-utensils mr-1.5 text-slate-400"></i> พักกลางวัน (12:00 - 13:30 น.)
-                            </td>
-                        </tr>
-                    `;
-                    return;
-                }
+            weekDates.forEach((date, dayIdx) => {
+                const iso = formatDateISO(date);
+                const isToday = iso === todayISO;
+                const holiday = getHolidayName(iso);
+                const isAfterHoursDay = dayIdx >= 1 && dayIdx <= 3;
 
-                bodyHTML += `<tr class="align-top">`;
+                // Daily summary counts (respecting active filter)
+                const dayAllAppts = appointments.filter(a =>
+                    a.date === iso &&
+                    (activeFilter === 'all' || a.therapistId === activeFilter)
+                );
+                const dayTotal = dayAllAppts.length;
+                const dayAttended = dayAllAppts.filter(a => Boolean(a.attended)).length;
+
+                const rowBg = holiday
+                    ? 'bg-rose-50/35'
+                    : isToday
+                        ? 'bg-teal-50/25'
+                        : 'bg-white';
+
+                bodyHTML += `<tr class="align-top ${rowBg}">`;
+
+                // Y-Axis Date Cell
+                const dateCellBorder = isToday ? 'border-l-4 border-l-teal-500 bg-teal-50/60' : (holiday ? 'bg-rose-50/80' : 'bg-slate-50/60');
                 bodyHTML += `
-                    <td class="p-3 border-r border-slate-200 bg-slate-50/50">
-                        <div class="font-heading font-semibold text-xs sm:text-sm text-slate-700">${slot.label}</div>
-                        <span class="inline-block mt-1 px-2 py-0.5 rounded-md text-[10px] font-medium ${slot.period === 'morning' ? 'bg-sky-100 text-sky-700' : 'bg-teal-100 text-teal-700'}">
-                            ${slot.period === 'morning' ? 'ช่วงเช้า' : 'ช่วงบ่าย'}
-                        </span>
+                    <td class="p-2.5 border-r border-slate-200 ${dateCellBorder}">
+                        <div class="flex items-center justify-between gap-1">
+                            <span class="font-heading font-bold text-xs sm:text-sm ${holiday ? 'text-rose-700' : isToday ? 'text-teal-800' : 'text-slate-800'}">
+                                วัน${THAI_DAYS[date.getDay()]}
+                            </span>
+                            ${isToday ? '<span class="px-1.5 py-0.5 rounded-full bg-teal-600 text-white text-[9px] font-bold">วันนี้</span>' : ''}
+                        </div>
+                        <div class="text-xs font-medium ${holiday ? 'text-rose-600' : 'text-slate-500'} mt-0.5">
+                            ${formatThaiDateShort(date)}
+                        </div>
+                        ${holiday
+                            ? `<span class="inline-block mt-1.5 px-1.5 py-0.5 rounded bg-rose-600 text-white text-[10px] font-medium leading-tight">${escapeHTML(holiday)}</span>`
+                            : `<div class="mt-2 flex flex-wrap items-center gap-1">
+                                   <span class="px-1.5 py-0.5 rounded-md text-[10px] font-semibold ${dayTotal > 0 && dayAttended === dayTotal ? 'bg-emerald-100 text-emerald-800 border border-emerald-300' : 'bg-slate-100 text-slate-600'}">
+                                       มาแล้ว ${dayAttended}/${dayTotal}
+                                   </span>
+                               </div>`
+                        }
                     </td>
                 `;
 
-                weekDates.forEach(date => {
-                    const iso = formatDateISO(date);
-                    const holiday = getHolidayName(iso);
-                    const isToday = iso === todayISO;
+                // If Holiday -> span across all time columns
+                if (holiday) {
+                    bodyHTML += `
+                        <td colspan="7" class="p-3 align-middle text-center bg-rose-50/30">
+                            <div class="py-3 px-4 rounded-xl border border-dashed border-rose-200 text-rose-500 text-xs inline-flex items-center gap-2">
+                                <i class="fa-solid fa-calendar-xmark text-sm"></i>
+                                <span>งดให้บริการ — วันหยุดราชการ (${escapeHTML(holiday)})</span>
+                            </div>
+                        </td>
+                    `;
+                    bodyHTML += `</tr>`;
+                    return;
+                }
 
-                    if (holiday) {
-                        bodyHTML += `
-                            <td class="p-2 border-r last:border-r-0 border-slate-200 bg-rose-50/40 align-middle text-center">
-                                <div class="py-4 px-2 rounded-xl border border-dashed border-rose-200 text-rose-400 text-xs">
-                                    <i class="fa-solid fa-lock mb-1 block text-sm"></i>
-                                    วันหยุดราชการ
-                                </div>
-                            </td>
-                        `;
-                        return;
-                    }
-
-                    bodyHTML += `<td class="p-2 border-r last:border-r-0 border-slate-200 ${isToday ? 'bg-teal-50/20' : ''} space-y-1.5">`;
-
-                    visibleTherapists.forEach(therapist => {
-                        const therapistAppts = appointments.filter(a =>
+                // Helper to render a regular time slot cell
+                const renderSlotCell = (slot) => {
+                    const slotAppts = appointments
+                        .filter(a =>
                             a.serviceType === 'regular' &&
                             a.date === iso &&
                             a.timeSlot === slot.id &&
-                            a.therapistId === therapist.id
-                        );
+                            (activeFilter === 'all' || a.therapistId === activeFilter)
+                        )
+                        .sort((a, b) => {
+                            const order = { af: 0, john: 1, bama: 2 };
+                            return (order[a.therapistId] ?? 9) - (order[b.therapistId] ?? 9);
+                        });
 
-                        if (therapistAppts.length > 0) {
-                            bodyHTML += `<div class="space-y-1">`;
-                            therapistAppts.forEach((appt, idx) => {
-                                const isAttended = Boolean(appt.attended);
-                                const cardStyle = isAttended
-                                    ? 'border-emerald-400 border-l-4 border-l-emerald-600 bg-emerald-50/70 hover:bg-emerald-100/70'
-                                    : `${therapist.border} border-l-4 ${therapist.borderLeft} ${therapist.bgLight} ${therapist.bgHover}`;
-                                bodyHTML += `
-                                    <div onclick="openEditModal('${appt.id}')" class="cursor-pointer p-2 rounded-xl border ${cardStyle} transition shadow-sm group">
-                                        <div class="flex items-center justify-between gap-1 mb-0.5">
-                                            <div class="flex items-center gap-1 flex-wrap">
-                                                <span class="text-[10px] font-bold px-1.5 py-0.5 rounded ${therapist.badgeBg} ${therapist.badgeText}">${therapist.name} (${idx + 1}/2)</span>
-                                                ${isAttended ? '<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-600 text-white flex items-center gap-0.5"><i class="fa-solid fa-check text-[8px]"></i> มาแล้ว</span>' : ''}
-                                            </div>
-                                            <span class="text-[10px] font-mono text-slate-500 shrink-0">HN: ${escapeHTML(appt.hn)}</span>
-                                        </div>
-                                        <div class="font-semibold text-xs text-slate-800 truncate" title="${escapeHTML(appt.patientName)}">${escapeHTML(appt.patientName)}</div>
-                                        <div class="text-[11px] text-slate-600 truncate" title="${escapeHTML(appt.diagnosis)}">${escapeHTML(appt.diagnosis)}</div>
-                                        <div class="text-[10px] text-slate-500 mt-1 flex items-center justify-between gap-1">
-                                            <span class="truncate"><i class="fa-solid fa-phone text-[9px]"></i> ${escapeHTML(appt.phone)}</span>
-                                            <div class="no-print shrink-0 flex items-center gap-1">
-                                                <button type="button" onclick="event.stopPropagation(); toggleAttendedStatus('${appt.id}')" class="px-1.5 py-0.5 rounded-md ${isAttended ? 'bg-emerald-600 text-white border-emerald-600 hover:bg-emerald-700' : 'bg-white/90 text-emerald-700 border-emerald-300 hover:bg-emerald-600 hover:text-white'} border text-[10px] font-semibold transition flex items-center gap-0.5 shadow-sm" title="${isAttended ? 'ยกเลิกสถานะมารับบริการแล้ว' : 'บันทึกว่าผู้ป่วยมารับบริการแล้ว'}">
-                                                    <i class="fa-solid ${isAttended ? 'fa-check-double' : 'fa-check'} text-[9px]"></i> ${isAttended ? 'รับบริการแล้ว' : 'มาแล้ว'}
-                                                </button>
-                                                <button type="button" onclick="event.stopPropagation(); quickFollowUpById('${appt.id}')" class="px-1.5 py-0.5 rounded-md bg-white/90 hover:bg-teal-600 hover:text-white text-teal-700 border border-teal-200 text-[10px] font-semibold transition flex items-center gap-1 shadow-sm" title="นัดต่อเนื่องครั้งถัดไปโดยใช้ข้อมูลเดิม">
-                                                    <i class="fa-regular fa-calendar-plus text-[9px]"></i> นัดต่อ
-                                                </button>
-                                            </div>
-                                        </div>
-                                    </div>
-                                `;
-                            });
+                    // Find first therapist with available capacity (< 2) for quick-add prefill
+                    let prefillTherapist = activeFilter !== 'all' ? activeFilter : 'af';
+                    if (activeFilter === 'all') {
+                        const avail = THERAPISTS.find(t => slotAppts.filter(a => a.therapistId === t.id).length < 2);
+                        if (avail) prefillTherapist = avail.id;
+                    }
 
-                            if (therapistAppts.length < 2) {
-                                bodyHTML += `
-                                    <button onclick="openBookingModal({ serviceType: 'regular', date: '${iso}', timeSlot: '${slot.id}', therapistId: '${therapist.id}' })"
-                                        class="w-full text-left px-2 py-1 rounded-lg border border-dashed ${therapist.border} hover:border-teal-400 hover:bg-teal-50/50 transition flex items-center justify-between group no-print">
-                                        <span class="flex items-center gap-1.5 text-[11px] text-slate-500 group-hover:text-teal-700 font-medium">
-                                            <span class="w-1.5 h-1.5 rounded-full ${therapist.dot} opacity-80"></span>
-                                            ${therapist.name} (ว่างคนที่ 2)
-                                        </span>
-                                        <span class="text-[10px] text-teal-600 font-semibold">
-                                            <i class="fa-solid fa-plus"></i> เพิ่ม
-                                        </span>
-                                    </button>
-                                `;
-                            }
-                            bodyHTML += `</div>`;
-                        } else {
-                            bodyHTML += `
-                                <button onclick="openBookingModal({ serviceType: 'regular', date: '${iso}', timeSlot: '${slot.id}', therapistId: '${therapist.id}' })"
-                                    class="w-full text-left px-2.5 py-1.5 rounded-xl border border-dashed border-slate-200 hover:border-teal-400 hover:bg-teal-50/50 transition flex items-center justify-between group no-print">
-                                    <span class="flex items-center gap-1.5 text-xs text-slate-400 group-hover:text-teal-700 font-medium">
-                                        <span class="w-2 h-2 rounded-full ${therapist.dot} opacity-70"></span>
-                                        ${therapist.name}
-                                    </span>
-                                    <span class="text-[10px] text-slate-300 group-hover:text-teal-600 font-medium">
-                                        <i class="fa-solid fa-plus"></i> ว่าง (0/2)
-                                    </span>
-                                </button>
-                                <div class="hidden print-only text-[10px] text-slate-400 py-1 px-1 border border-dashed border-slate-200 rounded">
-                                    ${therapist.name}: ว่าง
-                                </div>
-                            `;
-                        }
+                    let cellHTML = `<td class="p-1.5 border-r border-slate-200">`;
+                    cellHTML += `<div class="space-y-1.5 min-h-[64px] flex flex-col">`;
+
+                    slotAppts.forEach(appt => {
+                        cellHTML += buildCompactApptCard(appt, false);
                     });
 
-                    bodyHTML += `</td>`;
+                    if (slotAppts.length < maxSlotCapacity) {
+                        cellHTML += `
+                            <button onclick="openBookingModal({ serviceType: 'regular', date: '${iso}', timeSlot: '${slot.id}', therapistId: '${prefillTherapist}' })"
+                                class="no-print mt-auto w-full py-1 px-2 rounded-lg border border-dashed border-slate-200 hover:border-teal-400 hover:bg-teal-50/60 text-[11px] text-slate-400 hover:text-teal-700 font-medium transition flex items-center justify-center gap-1">
+                                <i class="fa-solid fa-plus text-[9px]"></i>
+                                <span>${slotAppts.length === 0 ? 'ว่าง' : 'เพิ่ม'}</span>
+                            </button>
+                        `;
+                    } else {
+                        cellHTML += `<div class="text-center text-[10px] text-rose-500 font-semibold py-0.5">เต็ม</div>`;
+                    }
+
+                    cellHTML += `</div></td>`;
+                    return cellHTML;
+                };
+
+                // Morning Columns
+                MORNING_SLOTS.forEach(slot => {
+                    bodyHTML += renderSlotCell(slot);
                 });
+
+                // Slim Lunch Divider Cell
+                bodyHTML += `<td class="bg-slate-100/70 border-r border-slate-200"></td>`;
+
+                // Afternoon Columns
+                AFTERNOON_SLOTS.forEach(slot => {
+                    bodyHTML += renderSlotCell(slot);
+                });
+
+                // After-Hours Column
+                if (!isAfterHoursDay) {
+                    bodyHTML += `
+                        <td class="p-2 bg-slate-50/70 align-middle text-center">
+                            <span class="text-[11px] text-slate-400">งดบริการ</span>
+                        </td>
+                    `;
+                } else {
+                    const ahAllAppts = appointments.filter(a => a.serviceType === 'after_hours' && a.date === iso);
+                    const ahVisibleAppts = ahAllAppts
+                        .filter(a => activeFilter === 'all' || a.therapistId === activeFilter)
+                        .sort((a, b) => Number(a.afterHoursSlot) - Number(b.afterHoursSlot));
+                    const ahCount = ahAllAppts.length;
+                    const isFull = ahCount >= 4;
+
+                    // Find next available slot 1..4
+                    let nextSlot = 1;
+                    for (let s = 1; s <= 4; s++) {
+                        if (!ahAllAppts.some(a => Number(a.afterHoursSlot) === s)) {
+                            nextSlot = s;
+                            break;
+                        }
+                    }
+
+                    bodyHTML += `<td class="p-1.5 bg-amber-50/25">`;
+                    bodyHTML += `<div class="space-y-1.5 min-h-[64px] flex flex-col">`;
+
+                    ahVisibleAppts.forEach(appt => {
+                        bodyHTML += buildCompactApptCard(appt, true);
+                    });
+
+                    if (!isFull) {
+                        bodyHTML += `
+                            <button onclick="openBookingModal({ serviceType: 'after_hours', date: '${iso}', afterHoursSlot: ${nextSlot}, therapistId: '${activeFilter === 'all' ? 'af' : activeFilter}' })"
+                                class="no-print mt-auto w-full py-1 px-2 rounded-lg border border-dashed border-amber-300 hover:border-amber-500 hover:bg-amber-50 text-[11px] text-amber-700/80 hover:text-amber-900 font-medium transition flex items-center justify-center gap-1">
+                                <i class="fa-solid fa-plus text-[9px]"></i>
+                                <span>นอกเวลา (${ahCount}/4)</span>
+                            </button>
+                        `;
+                    } else {
+                        bodyHTML += `<div class="text-center text-[10px] text-rose-600 font-semibold py-0.5 bg-rose-50 rounded">เต็ม (4/4)</div>`;
+                    }
+
+                    bodyHTML += `</div></td>`;
+                }
 
                 bodyHTML += `</tr>`;
             });
@@ -1281,116 +1425,8 @@
             tbody.innerHTML = bodyHTML;
         }
 
-        function renderAfterHoursSchedule() {
-            const weekDates = getWeekDates(currentMonday);
-            const todayISO = formatDateISO(new Date());
-            const container = document.getElementById('afterHoursGrid');
-            let html = '';
-
-            weekDates.forEach((date, idx) => {
-                const iso = formatDateISO(date);
-                const isToday = iso === todayISO;
-                const holiday = getHolidayName(iso);
-                const isServiceDay = idx >= 1 && idx <= 3;
-
-                const dayAppts = appointments.filter(a => a.serviceType === 'after_hours' && a.date === iso);
-                const count = dayAppts.length;
-                const isFull = count >= 4;
-
-                html += `<div class="p-3 flex flex-col ${holiday ? 'bg-rose-50/40' : isServiceDay ? (isToday ? 'bg-amber-50/40' : 'bg-white') : 'bg-slate-50/70'}">`;
-
-                html += `
-                    <div class="flex items-center justify-between mb-2.5 pb-2 border-b ${isServiceDay ? 'border-amber-100' : 'border-slate-200'}">
-                        <div>
-                            <div class="text-xs font-bold ${holiday ? 'text-rose-600' : isServiceDay ? 'text-amber-900' : 'text-slate-400'}">
-                                วัน${THAI_DAYS[date.getDay()]}
-                            </div>
-                            <div class="text-[11px] text-slate-500">${formatThaiDateShort(date)}</div>
-                        </div>
-                        ${isServiceDay && !holiday ? `
-                            <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${isFull ? 'bg-rose-100 text-rose-700 border border-rose-200' : 'bg-amber-100 text-amber-800 border border-amber-200'}">
-                                ${isFull ? 'เต็มแล้ว (4/4)' : `${count}/4 เคส`}
-                            </span>
-                        ` : ''}
-                    </div>
-                `;
-
-                if (holiday) {
-                    html += `
-                        <div class="flex-1 flex flex-col items-center justify-center py-6 text-center text-rose-400">
-                            <i class="fa-solid fa-calendar-xmark text-xl mb-1.5"></i>
-                            <span class="text-xs font-semibold">งดบริการ (วันหยุดราชการ)</span>
-                            <span class="text-[11px] mt-0.5">${holiday}</span>
-                        </div>
-                    `;
-                } else if (!isServiceDay) {
-                    html += `
-                        <div class="flex-1 flex flex-col items-center justify-center py-8 text-center text-slate-400">
-                            <i class="fa-regular fa-moon text-xl mb-1.5 opacity-60"></i>
-                            <span class="text-xs font-medium">ไม่มีบริการนอกเวลา</span>
-                            <span class="text-[10px] mt-0.5">(เปิดเฉพาะ อ. พ. พฤ.)</span>
-                        </div>
-                    `;
-                } else {
-                    html += `<div class="space-y-2 flex-1">`;
-                    for (let slotNum = 1; slotNum <= 4; slotNum++) {
-                        const appt = dayAppts.find(a => Number(a.afterHoursSlot) === slotNum);
-
-                        if (appt) {
-                            const therapist = getTherapistById(appt.therapistId);
-                            const dimmed = activeFilter !== 'all' && activeFilter !== appt.therapistId ? 'opacity-40' : '';
-                            const isAttended = Boolean(appt.attended);
-                            const ahCardStyle = isAttended
-                                ? 'border-emerald-400 border-l-4 border-l-emerald-600 bg-emerald-50/70 hover:bg-emerald-100/70'
-                                : 'border-amber-300 border-l-4 border-l-amber-500 bg-amber-50/70 hover:bg-amber-100/70';
-                            html += `
-                                <div onclick="openEditModal('${appt.id}')" class="cursor-pointer p-2.5 rounded-xl border ${ahCardStyle} transition shadow-sm ${dimmed}">
-                                    <div class="flex items-center justify-between gap-1 mb-1">
-                                        <div class="flex items-center gap-1 flex-wrap">
-                                            <span class="text-[10px] font-bold text-amber-900 bg-amber-200/80 px-1.5 py-0.5 rounded">เคสที่ ${slotNum}</span>
-                                            ${isAttended ? '<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-600 text-white flex items-center gap-0.5"><i class="fa-solid fa-check text-[8px]"></i> มาแล้ว</span>' : ''}
-                                        </div>
-                                        <span class="text-[10px] font-bold px-1.5 py-0.5 rounded ${therapist.badgeBg} ${therapist.badgeText}">${therapist.name}</span>
-                                    </div>
-                                    <div class="font-semibold text-xs text-slate-800 truncate">${escapeHTML(appt.patientName)}</div>
-                                    <div class="text-[11px] text-slate-600 truncate">HN: ${escapeHTML(appt.hn)} • ${escapeHTML(appt.diagnosis)}</div>
-                                    <div class="text-[10px] text-slate-500 mt-1 flex items-center justify-between gap-1">
-                                        <span class="truncate"><i class="fa-solid fa-phone text-[9px] mr-1"></i>${escapeHTML(appt.phone)}</span>
-                                        <div class="no-print shrink-0 flex items-center gap-1">
-                                            <button type="button" onclick="event.stopPropagation(); toggleAttendedStatus('${appt.id}')" class="px-1.5 py-0.5 rounded-md ${isAttended ? 'bg-emerald-600 text-white border-emerald-600 hover:bg-emerald-700' : 'bg-white/90 text-emerald-700 border-emerald-300 hover:bg-emerald-600 hover:text-white'} border text-[10px] font-semibold transition flex items-center gap-0.5 shadow-sm" title="${isAttended ? 'ยกเลิกสถานะมารับบริการแล้ว' : 'บันทึกว่าผู้ป่วยมารับบริการแล้ว'}">
-                                                <i class="fa-solid ${isAttended ? 'fa-check-double' : 'fa-check'} text-[9px]"></i> ${isAttended ? 'รับบริการแล้ว' : 'มาแล้ว'}
-                                            </button>
-                                            <button type="button" onclick="event.stopPropagation(); quickFollowUpById('${appt.id}')" class="px-1.5 py-0.5 rounded-md bg-white/90 hover:bg-amber-600 hover:text-white text-amber-800 border border-amber-300 text-[10px] font-semibold transition flex items-center gap-1 shadow-sm" title="นัดต่อเนื่องครั้งถัดไปโดยใช้ข้อมูลเดิม">
-                                                <i class="fa-regular fa-calendar-plus text-[9px]"></i> นัดต่อ
-                                            </button>
-                                        </div>
-                                    </div>
-                                </div>
-                            `;
-                        } else {
-                            html += `
-                                <button onclick="openBookingModal({ serviceType: 'after_hours', date: '${iso}', afterHoursSlot: ${slotNum}, therapistId: '${activeFilter === 'all' ? 'af' : activeFilter}' })"
-                                    class="w-full text-left px-3 py-2 rounded-xl border border-dashed border-amber-300/80 hover:border-amber-500 hover:bg-amber-50 transition flex items-center justify-between group no-print">
-                                    <span class="text-xs font-medium text-amber-800/70 group-hover:text-amber-900">เคสที่ ${slotNum} (16:30 น.)</span>
-                                    <span class="text-[11px] text-amber-600 font-semibold"><i class="fa-solid fa-plus"></i> ลงนัด</span>
-                                </button>
-                                <div class="hidden print-only text-[10px] text-slate-400 py-1.5 px-2 border border-dashed border-slate-300 rounded">
-                                    เคสที่ ${slotNum}: ว่าง
-                                </div>
-                            `;
-                        }
-                    }
-                    html += `</div>`;
-                }
-
-                html += `</div>`;
-            });
-
-            container.innerHTML = html;
-        }
-
         // ==========================================
-        // 6. NAVIGATION & FILTER ACTIONS
+        // 6. NAVIGATION, FILTER & ATTENDANCE ACTIONS
         // ==========================================
         function changeWeek(delta) {
             currentMonday.setDate(currentMonday.getDate() + (delta * 7));
@@ -1405,6 +1441,34 @@
         function setTherapistFilter(filterId) {
             activeFilter = filterId;
             renderAll();
+        }
+
+        function toggleAttendedStatus(apptId) {
+            if (apiUrl && !hasLoadedFromCloud) {
+                showToast('กำลังดึงข้อมูลล่าสุดจาก Google Sheets กรุณารอสักครู่', 'info');
+                fetchFromCloud(true);
+                return;
+            }
+            const idx = appointments.findIndex(a => a.id === apptId);
+            if (idx === -1) return;
+
+            const nextStatus = !Boolean(appointments[idx].attended);
+            appointments[idx].attended = nextStatus;
+            attendedMap[apptId] = nextStatus;
+
+            saveAppointments(true);
+            renderAll();
+
+            if (nextStatus) {
+                showToast(`บันทึก "${appointments[idx].patientName}" มารับบริการแล้ว`, 'success');
+            } else {
+                showToast(`ยกเลิกสถานะมารับบริการของ "${appointments[idx].patientName}"`, 'info');
+            }
+        }
+
+        function updateFormAttendedBadge() {
+            const checked = document.getElementById('formAttended').checked;
+            document.getElementById('formAttendedPill').classList.toggle('hidden', !checked);
         }
 
         // ==========================================
@@ -1469,7 +1533,6 @@
             document.getElementById('patientLookupResults').classList.add('hidden');
             document.getElementById('formErrorBox').classList.add('hidden');
 
-            // แสดงแถบแจ้งเตือนเมื่ออยู่ในโหมดนัดต่อเนื่อง
             const followUpBanner = document.getElementById('followUpBanner');
             const dateInput = document.getElementById('formDate');
             if (prefill.isFollowUp && prefill.patientName) {
@@ -1503,15 +1566,15 @@
             if (prefill.hn) document.getElementById('formHN').value = prefill.hn;
             if (prefill.diagnosis) document.getElementById('formDiagnosis').value = prefill.diagnosis;
             if (prefill.phone) document.getElementById('formPhone').value = prefill.phone;
-            if (prefill.notes) document.getElementById('formNotes').value = prefill.notes;
+            if (prefill.notes) document.getElementById('formNotes').value = stripAttendedMarker(prefill.notes);
             document.getElementById('formAttended').checked = Boolean(prefill.attended);
+            updateFormAttendedBadge();
 
             onFormDateChange();
             document.getElementById('bookingModal').classList.remove('hidden');
             const formBody = document.getElementById('bookingFormBody');
             if (formBody) formBody.scrollTop = 0;
 
-            // โฟกัสช่องเลือกวันที่ทันทีเมื่อเปิดโหมดนัดต่อเนื่อง
             if (prefill.isFollowUp) {
                 setTimeout(() => dateInput.focus(), 100);
             }
@@ -1545,8 +1608,9 @@
             document.getElementById('formHN').value = appt.hn;
             document.getElementById('formDiagnosis').value = appt.diagnosis;
             document.getElementById('formPhone').value = appt.phone;
-            document.getElementById('formNotes').value = appt.notes || '';
+            document.getElementById('formNotes').value = stripAttendedMarker(appt.notes || '');
             document.getElementById('formAttended').checked = Boolean(appt.attended);
+            updateFormAttendedBadge();
 
             onFormDateChange();
             document.getElementById('bookingModal').classList.remove('hidden');
@@ -1602,7 +1666,7 @@
             const hn = document.getElementById('formHN').value.trim();
             const diagnosis = document.getElementById('formDiagnosis').value.trim();
             const phone = document.getElementById('formPhone').value.trim();
-            const notes = document.getElementById('formNotes').value.trim();
+            const notes = stripAttendedMarker(document.getElementById('formNotes').value.trim());
             const attended = document.getElementById('formAttended').checked;
 
             const holiday = getHolidayName(date);
@@ -1653,8 +1717,9 @@
                 }
             }
 
+            const newId = editId || 'appt-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6);
             const apptObj = {
-                id: editId || 'appt-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+                id: newId,
                 serviceType,
                 date,
                 timeSlot: serviceType === 'regular' ? timeSlot : null,
@@ -1667,6 +1732,8 @@
                 notes,
                 attended
             };
+
+            attendedMap[newId] = attended;
 
             if (editId) {
                 const idx = appointments.findIndex(a => a.id === editId);
@@ -1697,7 +1764,8 @@
                     hn: apptObj.hn,
                     diagnosis: apptObj.diagnosis,
                     phone: apptObj.phone,
-                    notes: apptObj.notes || ''
+                    notes: apptObj.notes || '',
+                    attended: false
                 });
                 showToast('บันทึกแล้ว! เลือกวันที่นัดครั้งถัดไปได้เลยครับ', 'info');
             } else {
@@ -1710,28 +1778,29 @@
             if (!appt) return;
 
             const nextWeekDate = parseDateISO(appt.date);
-                showToast('ดึงข้อมูลเดิมสำหรับนัดต่อเนื่องเรียบร้อย เลือกวันที่ใหม่ได้เลยครับ', 'info');
+            nextWeekDate.setDate(nextWeekDate.getDate() + 7);
+
+            openBookingModal({
+                isFollowUp: true,
+                serviceType: appt.serviceType,
+                date: formatDateISO(nextWeekDate),
+                timeSlot: appt.timeSlot,
+                afterHoursSlot: appt.afterHoursSlot,
+                therapistId: appt.therapistId,
+                patientName: appt.patientName,
+                hn: appt.hn,
+                diagnosis: appt.diagnosis,
+                phone: appt.phone,
+                notes: appt.notes || '',
+                attended: false
+            });
         }
 
-        function toggleAttendedStatus(apptId) {
-            if (apiUrl && !hasLoadedFromCloud) {
-                showToast('กำลังดึงข้อมูลล่าสุดจาก Google Sheets กรุณารอสักครู่', 'info');
-                fetchFromCloud(true);
-                return;
-            }
-            const idx = appointments.findIndex(a => a.id === apptId);
-            if (idx === -1) return;
-
-            const currentStatus = Boolean(appointments[idx].attended);
-            appointments[idx].attended = !currentStatus;
-            saveAppointments(true);
-            renderAll();
-
-            if (appointments[idx].attended) {
-                showToast(`บันทึก "${appointments[idx].patientName}" มารับบริการแล้ว`, 'success');
-            } else {
-                showToast(`ยกเลิกสถานะมารับบริการของ "${appointments[idx].patientName}"`, 'info');
-            }
+        function triggerFollowUp() {
+            const editId = document.getElementById('editApptId').value;
+            if (!editId) return;
+            quickFollowUpById(editId);
+            showToast('ดึงข้อมูลเดิมสำหรับนัดต่อเนื่องเรียบร้อย เลือกวันที่ใหม่ได้เลยครับ', 'info');
         }
 
         // Autocomplete Patient Lookup in Booking Modal
@@ -1803,6 +1872,7 @@
         function confirmDeleteAppointment() {
             if (!pendingDeleteId) return;
             appointments = appointments.filter(a => a.id !== pendingDeleteId);
+            delete attendedMap[pendingDeleteId];
             saveAppointments(true);
             closeConfirmDeleteModal();
             closeBookingModal();
@@ -1845,11 +1915,17 @@
                     const slotLabel = a.serviceType === 'after_hours'
                         ? `นอกเวลา เคสที่ ${a.afterHoursSlot}`
                         : `${a.timeSlot} น.`;
+                    const attendedTag = a.attended
+                        ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-700 shrink-0"><i class="fa-solid fa-check mr-0.5"></i>มาแล้ว</span>`
+                        : '';
                     return `
                         <div onclick="jumpToAppointment('${a.id}')" class="p-3 hover:bg-teal-50 cursor-pointer border-b last:border-b-0 border-slate-100 transition">
                             <div class="flex items-center justify-between gap-2">
                                 <span class="font-semibold text-sm text-slate-800 truncate">${escapeHTML(a.patientName)}</span>
-                                <span class="text-[11px] font-bold px-1.5 py-0.5 rounded ${therapist.badgeBg} ${therapist.badgeText} shrink-0">${therapist.name}</span>
+                                <div class="flex items-center gap-1 shrink-0">
+                                    ${attendedTag}
+                                    <span class="text-[11px] font-bold px-1.5 py-0.5 rounded ${therapist.badgeBg} ${therapist.badgeText}">${therapist.name}</span>
+                                </div>
                             </div>
                             <div class="text-xs text-slate-600 mt-0.5 truncate">HN: ${escapeHTML(a.hn)} • ${escapeHTML(a.diagnosis)}</div>
                             <div class="text-[11px] text-teal-700 font-medium mt-1">
@@ -2175,7 +2251,17 @@
                     if (!Array.isArray(importedList)) {
                         throw new Error('รูปแบบไฟล์ไม่ถูกต้อง');
                     }
-                    appointments = importedList;
+                    appointments = importedList.map(a => {
+                        const rawNotes = a.notes || '';
+                        const hasMarker = rawNotes.includes(ATTENDED_NOTE_MARKER);
+                        const isAttended = parseBool(a.attended) || hasMarker;
+                        attendedMap[a.id] = isAttended;
+                        return {
+                            ...a,
+                            notes: stripAttendedMarker(rawNotes),
+                            attended: isAttended
+                        };
+                    });
                     if (Array.isArray(parsed.patients)) {
                         patients = parsed.patients;
                     } else {
@@ -2240,11 +2326,10 @@
         }
 
         // ==========================================
-        // 11.5 GOOGLE SHEETS SYNC (SAFE MODE)
+        // 11.5 GOOGLE SHEETS SYNC (SAFE MODE + ATTENDED PRESERVATION)
         // ==========================================
         function loadApiUrl() {
             const savedUrl = localStorage.getItem(API_URL_STORAGE_KEY);
-            // หากมีการตั้งค่า DEFAULT_API_URL ไว้ในโค้ด และในเครื่องไม่ได้บันทึกไว้ ให้ใช้ DEFAULT_API_URL
             apiUrl = (savedUrl !== null && savedUrl.trim() !== '' ? savedUrl : DEFAULT_API_URL).trim();
             updateOnlineStatusUI();
         }
@@ -2271,11 +2356,30 @@
 
         function applyCloudData(data) {
             if (Array.isArray(data.appointments)) {
-                appointments = data.appointments.map(a => ({
-                    ...a,
-                    attended: a.attended === true || a.attended === 'true' || a.attended === 'TRUE'
-                }));
+                appointments = data.appointments.map(a => {
+                    const rawNotes = a.notes || '';
+                    const hasNoteMarker = rawNotes.includes(ATTENDED_NOTE_MARKER);
+                    const hasCloudAttendedCol = a.attended !== undefined && a.attended !== null && a.attended !== '';
+
+                    // ลำดับความสำคัญ:
+                    // 1. ถ้าชีตส่งคอลัมน์ attended มา หรือมีสัญลักษณ์ [มาแล้ว] ใน notes -> ยึดตาม Cloud (ซิงค์ตรงกันทุกเครื่อง)
+                    // 2. ถ้าชีตไม่มีคอลัมน์ attended และไม่มี [มาแล้ว] -> ใช้ค่าสำรองในเครื่อง (ถ้าเคยติ๊กไว้และยังไม่เคยยกเลิก)
+                    let isAttended = false;
+                    if (hasCloudAttendedCol || hasNoteMarker) {
+                        isAttended = parseBool(a.attended) || hasNoteMarker;
+                        attendedMap[a.id] = isAttended;
+                    } else if (typeof attendedMap[a.id] === 'boolean') {
+                        isAttended = attendedMap[a.id];
+                    }
+
+                    return {
+                        ...a,
+                        notes: stripAttendedMarker(rawNotes),
+                        attended: isAttended
+                    };
+                });
                 localStorage.setItem(STORAGE_KEY, JSON.stringify(appointments));
+                saveAttendedMap();
             }
             if (Array.isArray(data.patients)) {
                 patients = data.patients;
@@ -2305,6 +2409,9 @@
 
         async function fetchFromCloud(silent = false) {
             if (!apiUrl || isSyncing) return;
+            // ป้องกันการดึงข้อมูลเก่ามาทับระหว่างที่กำลังส่งข้อมูลขึ้นชีต หรือเพิ่งกดแก้ไขไม่ถึง 5 วินาที
+            if (silent && (isPushingToCloud || (Date.now() - lastLocalEditTime < 5000))) return;
+
             isSyncing = true;
             const icon = document.getElementById('syncIcon');
             if (icon) icon.classList.add('fa-spin');
@@ -2331,14 +2438,23 @@
                 fetchFromCloud(true);
                 return;
             }
+            isPushingToCloud = true;
             const customHolidaysArray = Object.entries(customHolidays).map(([date, name]) => ({ date, name }));
+
+            // แนบทั้งฟิลด์ attended และสัญลักษณ์ [มาแล้ว] ใน notes เพื่อให้ซิงค์ข้ามเครื่องได้ทันทีแม้ยังไม่ได้แก้ Apps Script
+            const payloadAppointments = appointments.map(a => ({
+                ...a,
+                attended: Boolean(a.attended),
+                notes: encodeNotesForCloud(a.notes, Boolean(a.attended))
+            }));
+
             try {
                 const res = await fetch(apiUrl, {
                     method: 'POST',
                     headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                     body: JSON.stringify({
                         action: 'syncAll',
-                        appointments,
+                        appointments: payloadAppointments,
                         patients,
                         customHolidays: customHolidaysArray,
                         hiddenHolidays
@@ -2355,6 +2471,8 @@
                 }
             } catch (err) {
                 showToast('บันทึกในเครื่องแล้ว แต่ซิงค์ออนไลน์ไม่สำเร็จ', 'error');
+            } finally {
+                isPushingToCloud = false;
             }
         }
 
