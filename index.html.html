@@ -126,7 +126,7 @@
             <!-- Search & Quick Action Buttons -->
             <div class="flex flex-wrap items-center gap-2 sm:gap-2.5 flex-1 justify-end">
                 <!-- Search Box -->
-                <div class="relative w-full sm:w-60 md:w-64">
+                <div class="relative w-full sm:w-56 md:w-60">
                     <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400">
                         <i class="fa-solid fa-magnifying-glass text-xs"></i>
                     </span>
@@ -144,10 +144,14 @@
                 </div>
 
                 <!-- Action Buttons -->
-                <div class="flex items-center gap-1.5">
+                <div class="flex items-center gap-1.5 flex-wrap">
                     <button onclick="openPatientModal()" class="px-2.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-xs sm:text-sm font-medium transition flex items-center gap-1.5" title="ทะเบียนผู้ป่วยเดิม">
                         <i class="fa-solid fa-address-book text-teal-200"></i>
                         <span class="hidden md:inline">ทะเบียนผู้ป่วย</span>
+                    </button>
+                    <button onclick="openLeaveModal()" class="px-2.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-xs sm:text-sm font-medium transition flex items-center gap-1.5" title="บันทึกวันลา / ไปราชการของเจ้าหน้าที่">
+                        <i class="fa-solid fa-user-slash text-amber-200"></i>
+                        <span class="hidden md:inline">เจ้าหน้าที่ลา</span>
                     </button>
                     <button onclick="openHolidayModal()" class="px-2.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-xs sm:text-sm font-medium transition flex items-center gap-1.5" title="จัดการวันหยุดราชการและวันหยุดพิเศษ">
                         <i class="fa-regular fa-calendar-xmark text-rose-200"></i>
@@ -155,15 +159,15 @@
                     </button>
                     <button onclick="openBackupModal()" class="px-2.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-xs sm:text-sm font-medium transition flex items-center gap-1.5" title="สำรอง / นำเข้าข้อมูล">
                         <i class="fa-solid fa-database"></i>
-                        <span class="hidden lg:inline">สำรองข้อมูล</span>
+                        <span class="hidden xl:inline">สำรองข้อมูล</span>
                     </button>
                     <button onclick="openCloudModal()" id="cloudSettingsBtn" class="px-2.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-xs sm:text-sm font-medium transition flex items-center gap-1.5" title="ตั้งค่าการเชื่อมต่อ Google Sheets">
                         <i class="fa-solid fa-cloud text-sky-200"></i>
-                        <span class="hidden lg:inline">ตั้งค่าออนไลน์</span>
+                        <span class="hidden xl:inline">ตั้งค่าออนไลน์</span>
                     </button>
                     <button onclick="window.print()" class="px-2.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-xs sm:text-sm font-medium transition flex items-center gap-1.5" title="พิมพ์ตารางนัดรายสัปดาห์">
                         <i class="fa-solid fa-print"></i>
-                        <span class="hidden lg:inline">พิมพ์</span>
+                        <span class="hidden xl:inline">พิมพ์</span>
                     </button>
                     <button onclick="openBookingModal()" class="px-3 py-1.5 rounded-xl bg-white text-teal-700 hover:bg-teal-50 font-heading font-semibold text-xs sm:text-sm shadow-sm transition flex items-center gap-1.5">
                         <i class="fa-solid fa-plus"></i>
@@ -310,6 +314,7 @@
                     <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block"></span> หมอจอห์น</span>
                     <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-purple-500 inline-block"></span> แบมะ</span>
                     <span class="flex items-center gap-1 text-emerald-700 font-semibold"><span class="w-3 h-3 rounded bg-emerald-100 border-2 border-emerald-500 inline-block"></span> มาแล้ว</span>
+                    <span class="flex items-center gap-1 text-rose-700 font-semibold"><i class="fa-solid fa-user-slash text-[10px]"></i> เจ้าหน้าที่ลา</span>
                     <span class="flex items-center gap-1 text-amber-800 font-semibold"><span class="w-3 h-3 rounded bg-amber-100 border border-amber-400 inline-block"></span> คลินิกนอกเวลา</span>
                 </div>
             </div>
@@ -396,7 +401,7 @@
 
                         <div id="regularSlotWrapper">
                             <label class="block text-xs font-semibold text-slate-700 mb-1">ช่วงเวลา (1 ชม.) <span class="text-rose-500">*</span></label>
-                            <select id="formTimeSlot" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 bg-white">
+                            <select id="formTimeSlot" onchange="updateFormTherapistLeaveUI()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 bg-white">
                                 <option value="09:00-10:00">09:00 - 10:00 น. (เช้า)</option>
                                 <option value="10:00-11:00">10:00 - 11:00 น. (เช้า)</option>
                                 <option value="11:00-12:00">11:00 - 12:00 น. (เช้า)</option>
@@ -404,6 +409,48 @@
                                 <option value="14:30-15:30">14:30 - 15:30 น. (บ่าย)</option>
                             </select>
                         </div>
+
+                        <div id="afterHoursSlotWrapper" class="hidden">
+                            <label class="block text-xs font-semibold text-amber-800 mb-1">ลำดับเคสนอกเวลา (เริ่ม 16:30 น.) <span class="text-rose-500">*</span></label>
+                            <select id="formAfterHoursSlot" onchange="updateFormTherapistLeaveUI()" class="w-full px-3 py-2 rounded-xl border border-amber-300 bg-amber-50/40 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
+                                <option value="1">เคสที่ 1 (16:30 น. เป็นต้นไป)</option>
+                                <option value="2">เคสที่ 2 (16:30 น. เป็นต้นไป)</option>
+                                <option value="3">เคสที่ 3 (16:30 น. เป็นต้นไป)</option>
+                                <option value="4">เคสที่ 4 (16:30 น. เป็นต้นไป)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1.5">นักกายภาพบำบัดผู้ดูแล <span class="text-rose-500">*</span></label>
+                        <div class="grid grid-cols-3 gap-2">
+                            <label id="therapistLabel-af" class="cursor-pointer">
+                                <input type="radio" name="formTherapist" value="af" onchange="updateFormTherapistLeaveUI()" class="peer sr-only" checked>
+                                <div id="therapistCard-af" class="p-2.5 rounded-xl border-2 border-slate-200 peer-checked:border-sky-500 peer-checked:bg-sky-50 text-center transition">
+                                    <span class="block w-3 h-3 rounded-full bg-sky-500 mx-auto mb-1"></span>
+                                    <span class="text-sm font-semibold text-slate-800 block">หมออัฟ</span>
+                                    <span id="therapistLeaveBadge-af" class="hidden mt-1 inline-block px-1.5 py-0.5 rounded bg-rose-100 text-rose-700 text-[10px] font-bold">ลา</span>
+                                </div>
+                            </label>
+                            <label id="therapistLabel-john" class="cursor-pointer">
+                                <input type="radio" name="formTherapist" value="john" onchange="updateFormTherapistLeaveUI()" class="peer sr-only">
+                                <div id="therapistCard-john" class="p-2.5 rounded-xl border-2 border-slate-200 peer-checked:border-emerald-500 peer-checked:bg-emerald-50 text-center transition">
+                                    <span class="block w-3 h-3 rounded-full bg-emerald-500 mx-auto mb-1"></span>
+                                    <span class="text-sm font-semibold text-slate-800 block">หมอจอห์น</span>
+                                    <span id="therapistLeaveBadge-john" class="hidden mt-1 inline-block px-1.5 py-0.5 rounded bg-rose-100 text-rose-700 text-[10px] font-bold">ลา</span>
+                                </div>
+                            </label>
+                            <label id="therapistLabel-bama" class="cursor-pointer">
+                                <input type="radio" name="formTherapist" value="bama" onchange="updateFormTherapistLeaveUI()" class="peer sr-only">
+                                <div id="therapistCard-bama" class="p-2.5 rounded-xl border-2 border-slate-200 peer-checked:border-purple-500 peer-checked:bg-purple-50 text-center transition">
+                                    <span class="block w-3 h-3 rounded-full bg-purple-500 mx-auto mb-1"></span>
+                                    <span class="text-sm font-semibold text-slate-800 block">แบมะ</span>
+                                    <span id="therapistLeaveBadge-bama" class="hidden mt-1 inline-block px-1.5 py-0.5 rounded bg-rose-100 text-rose-700 text-[10px] font-bold">ลา</span>
+                                </div>
+                            </label>
+                        </div>
+                        <p id="formLeaveWarning" class="hidden text-xs text-rose-600 mt-1.5 font-medium"></p>
+                    </div>
 
                         <div id="afterHoursSlotWrapper" class="hidden">
                             <label class="block text-xs font-semibold text-amber-800 mb-1">ลำดับเคสนอกเวลา (เริ่ม 16:30 น.) <span class="text-rose-500">*</span></label>
@@ -525,6 +572,88 @@
         </div>
     </div>
 
+    <!-- 1.5 Staff Leave Modal (จัดการวันลาเจ้าหน้าที่) -->
+    <div id="leaveModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-2xl max-h-[88vh] flex flex-col overflow-hidden modal-enter">
+            <div class="px-6 py-4 bg-gradient-to-r from-amber-600 to-rose-600 text-white flex items-center justify-between shrink-0">
+                <div class="flex items-center gap-2.5">
+                    <i class="fa-solid fa-user-slash text-xl"></i>
+                    <div>
+                        <h3 class="font-heading font-semibold text-lg">จัดการวันลา / ไปราชการของเจ้าหน้าที่</h3>
+                        <p class="text-xs text-amber-100">เมื่อบันทึกวันลา ระบบจะปิดรับนัดสำหรับเจ้าหน้าที่ท่านนั้นในช่วงเวลาที่ลาโดยอัตโนมัติ</p>
+                    </div>
+                </div>
+                <button onclick="closeLeaveModal()" class="w-8 h-8 rounded-lg hover:bg-white/20 flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <!-- Form Add Leave -->
+            <form onsubmit="handleAddStaffLeave(event)" class="px-5 py-4 bg-amber-50/70 border-b border-amber-200 space-y-3 shrink-0">
+                <p class="text-xs font-semibold text-amber-900">
+                    <i class="fa-solid fa-plus-circle mr-1"></i> บันทึกวันลาเจ้าหน้าที่
+                </p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <div>
+                        <label class="block text-[11px] font-semibold text-slate-700 mb-1">เจ้าหน้าที่ <span class="text-rose-500">*</span></label>
+                        <select id="leaveTherapist" required class="w-full px-3 py-2 rounded-xl border border-amber-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-amber-400">
+                            <option value="af">หมออัฟ</option>
+                            <option value="john">หมอจอห์น</option>
+                            <option value="bama">แบมะ</option>
+                            <option value="all">เจ้าหน้าที่ทุกคน (ทั้ง 3 คน)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-semibold text-slate-700 mb-1">ช่วงเวลาที่ลา <span class="text-rose-500">*</span></label>
+                        <select id="leavePeriod" required class="w-full px-3 py-2 rounded-xl border border-amber-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-amber-400">
+                            <option value="all_day">ลาทั้งวัน (เช้า + บ่าย + นอกเวลา)</option>
+                            <option value="morning">ลาช่วงเช้า (09:00 - 12:00 น.)</option>
+                            <option value="afternoon">ลาช่วงบ่าย (13:30 - 15:30 น.)</option>
+                            <option value="after_hours">งดคลินิกนอกเวลา (16:30 น.+)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                    <div>
+                        <label class="block text-[11px] font-semibold text-slate-700 mb-1">ตั้งแต่วันที่ <span class="text-rose-500">*</span></label>
+                        <input type="date" id="leaveStartDate" required onchange="syncLeaveEndDate()" class="w-full px-3 py-2 rounded-xl border border-amber-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-amber-400">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-semibold text-slate-700 mb-1">ถึงวันที่ <span class="text-rose-500">*</span></label>
+                        <input type="date" id="leaveEndDate" required class="w-full px-3 py-2 rounded-xl border border-amber-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-amber-400">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-semibold text-slate-700 mb-1">ประเภทการลา / เหตุผล <span class="text-rose-500">*</span></label>
+                        <input type="text" id="leaveReason" list="leaveReasonSuggestions" required placeholder="เช่น ลาพักผ่อน, ไปราชการ" class="w-full px-3 py-2 rounded-xl border border-amber-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-amber-400">
+                        <datalist id="leaveReasonSuggestions">
+                            <option value="ลาพักผ่อน">
+                            <option value="ลาป่วย">
+                            <option value="ลากิจ">
+                            <option value="ไปราชการ / อบรม">
+                            <option value="ออกหน่วย / เยี่ยมบ้าน">
+                        </datalist>
+                    </div>
+                </div>
+                <div class="flex justify-end">
+                    <button type="submit" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-sm font-semibold shadow-sm transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-plus"></i> บันทึกวันลา
+                    </button>
+                </div>
+            </form>
+
+            <!-- Filter Tabs -->
+            <div class="px-5 pt-3 pb-2 bg-slate-50 border-b border-slate-200 flex flex-wrap gap-1.5 shrink-0">
+                <button onclick="renderLeaveList('all')" id="leaveTab-all" class="px-3 py-1 rounded-xl text-xs font-semibold transition">ทั้งหมด</button>
+                <button onclick="renderLeaveList('af')" id="leaveTab-af" class="px-3 py-1 rounded-xl text-xs font-semibold transition">หมออัฟ</button>
+                <button onclick="renderLeaveList('john')" id="leaveTab-john" class="px-3 py-1 rounded-xl text-xs font-semibold transition">หมอจอห์น</button>
+                <button onclick="renderLeaveList('bama')" id="leaveTab-bama" class="px-3 py-1 rounded-xl text-xs font-semibold transition">แบมะ</button>
+            </div>
+
+            <!-- Leave List -->
+            <div id="leaveListContainer" class="p-5 overflow-y-auto space-y-2 flex-1"></div>
+        </div>
+    </div>
+
     <!-- 2. Thai Public Holidays + Custom Holidays Modal -->
     <div id="holidayModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="bg-white rounded-2xl shadow-2xl w-full max-w-2xl max-h-[88vh] flex flex-col overflow-hidden modal-enter">
@@ -629,7 +758,7 @@
             <div class="p-6 space-y-4">
                 <div class="p-4 rounded-xl bg-teal-50 border border-teal-200">
                     <h4 class="font-heading font-semibold text-sm text-teal-900 mb-1">ส่งออกข้อมูล (Export JSON)</h4>
-                    <p class="text-xs text-teal-700 mb-3">ดาวน์โหลดไฟล์สำรองข้อมูลนัดหมาย ทะเบียนผู้ป่วย และวันหยุดทั้งหมดเก็บไว้ในเครื่อง</p>
+                    <p class="text-xs text-teal-700 mb-3">ดาวน์โหลดไฟล์สำรองข้อมูลนัดหมาย ทะเบียนผู้ป่วย วันลาเจ้าหน้าที่ และวันหยุดทั้งหมดเก็บไว้ในเครื่อง</p>
                     <button onclick="exportData()" class="w-full py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-sm font-semibold transition flex items-center justify-center gap-2">
                         <i class="fa-solid fa-download"></i> ดาวน์โหลดไฟล์สำรอง (.json)
                     </button>
@@ -655,7 +784,7 @@
                     <i class="fa-solid fa-cloud text-xl"></i>
                     <div>
                         <h3 class="font-heading font-semibold text-lg">ตั้งค่าออนไลน์ (Google Sheets)</h3>
-                        <p class="text-xs text-sky-100">ซิงค์ตารางนัดหมาย ทะเบียนผู้ป่วย และวันหยุดทุกเครื่องตรงกัน</p>
+                        <p class="text-xs text-sky-100">ซิงค์ตารางนัดหมาย ทะเบียนผู้ป่วย วันลา และวันหยุดทุกเครื่องตรงกัน</p>
                     </div>
                 </div>
                 <button onclick="closeCloudModal()" class="w-8 h-8 rounded-lg hover:bg-white/20 flex items-center justify-center transition">
@@ -729,12 +858,13 @@
         // ==========================================
         // 1. CONFIGURATION & CONSTANTS
         // ==========================================
-        const DEFAULT_API_URL = "https://script.google.com/macros/s/AKfycbwbWkaxqKkSIDG5wxDgzYzWKlFYnSFAIxo7lgdMIGH7Lc_O9dO0m7EG4GF0qj9DpUFIow/exec";
+        const DEFAULT_API_URL = "";
 
         const STORAGE_KEY = 'chanae_hospital_pt_appointments_v1';
         const PATIENTS_STORAGE_KEY = 'chanae_hospital_pt_patients_v1';
         const CUSTOM_HOLIDAYS_STORAGE_KEY = 'chanae_hospital_pt_custom_holidays_v1';
         const HIDDEN_HOLIDAYS_STORAGE_KEY = 'chanae_hospital_pt_hidden_holidays_v1';
+        const STAFF_LEAVES_STORAGE_KEY = 'chanae_hospital_pt_staff_leaves_v1';
         const API_URL_STORAGE_KEY = 'chanae_hospital_pt_api_url_v1';
         const ATTENDED_MAP_STORAGE_KEY = 'chanae_hospital_pt_attended_map_v1';
         const ATTENDED_NOTE_MARKER = '[มาแล้ว]';
@@ -777,6 +907,13 @@
                 badgeText: 'text-purple-800'
             }
         ];
+
+        const LEAVE_PERIOD_LABELS = {
+            all_day: 'ทั้งวัน',
+            morning: 'ช่วงเช้า',
+            afternoon: 'ช่วงบ่าย',
+            after_hours: 'นอกเวลา'
+        };
 
         const MORNING_SLOTS = [
             { id: '09:00-10:00', label: '09:00 - 10:00', period: 'morning' },
@@ -846,10 +983,12 @@
         let patients = [];
         let customHolidays = {};
         let hiddenHolidays = [];
-        let attendedMap = {}; // เก็บสถานะมาแล้วสำรองในเครื่อง ป้องกันข้อมูลหายกรณี Google Sheets ไม่มีคอลัมน์ attended
+        let staffLeaves = []; // [{ id, therapistId, date, period, reason }]
+        let attendedMap = {};
         let currentMonday = getMondayOfWeek(new Date());
         let activeFilter = 'all';
         let activeHolidayTab = '2026';
+        let activeLeaveTab = 'all';
         let pendingDeleteId = null;
 
         // Cloud Sync State
@@ -910,6 +1049,24 @@
 
         function getTherapistById(id) {
             return THERAPISTS.find(t => t.id === id) || THERAPISTS[0];
+        }
+
+        function getPeriodFromSlot(serviceType, timeSlot) {
+            if (serviceType === 'after_hours') return 'after_hours';
+            if (MORNING_SLOTS.some(s => s.id === timeSlot)) return 'morning';
+            return 'afternoon';
+        }
+
+        function getStaffLeave(therapistId, isoDate, period) {
+            return staffLeaves.find(l =>
+                l.therapistId === therapistId &&
+                l.date === isoDate &&
+                (l.period === 'all_day' || l.period === period)
+            ) || null;
+        }
+
+        function getDayLeaves(isoDate) {
+            return staffLeaves.filter(l => l.date === isoDate);
         }
 
         function parseBool(val) {
@@ -985,12 +1142,20 @@
                 if (savedHiddenHolidays) {
                     hiddenHolidays = JSON.parse(savedHiddenHolidays);
                 }
+
+                const savedLeaves = localStorage.getItem(STAFF_LEAVES_STORAGE_KEY);
+                if (savedLeaves) {
+                    staffLeaves = JSON.parse(savedLeaves);
+                } else if (!apiUrl) {
+                    seedSampleLeaves();
+                }
             } catch (e) {
                 console.error('Error loading local cache:', e);
                 appointments = [];
                 patients = [];
                 customHolidays = {};
                 hiddenHolidays = [];
+                staffLeaves = [];
             }
         }
 
@@ -1021,6 +1186,16 @@
                 if (shouldSync && apiUrl) syncToCloud();
             } catch (e) {
                 showToast('ไม่สามารถบันทึกข้อมูลวันหยุดได้', 'error');
+            }
+        }
+
+        function saveStaffLeaves(shouldSync = true) {
+            try {
+                lastLocalEditTime = Date.now();
+                localStorage.setItem(STAFF_LEAVES_STORAGE_KEY, JSON.stringify(staffLeaves));
+                if (shouldSync && apiUrl) syncToCloud();
+            } catch (e) {
+                showToast('ไม่สามารถบันทึกข้อมูลวันลาเจ้าหน้าที่ได้', 'error');
             }
         }
 
@@ -1118,6 +1293,26 @@
             saveAppointments(false);
         }
 
+        function seedSampleLeaves() {
+            const weekDates = getWeekDates(currentMonday);
+            // ใส่วันลาตัวอย่าง: หมอจอห์น ลาช่วงบ่าย วันพุธสัปดาห์นี้ (หรือวันทำการที่ไม่ใช่วันหยุด)
+            const wedDate = weekDates[2];
+            const targetDate = !getHolidayName(formatDateISO(wedDate))
+                ? wedDate
+                : (weekDates.find(d => !getHolidayName(formatDateISO(d))) || wedDate);
+
+            staffLeaves = [
+                {
+                    id: 'sample-leave-1',
+                    therapistId: 'john',
+                    date: formatDateISO(targetDate),
+                    period: 'afternoon',
+                    reason: 'ไปราชการ / อบรม'
+                }
+            ];
+            saveStaffLeaves(false);
+        }
+
         // ==========================================
         // 5. RENDERING FUNCTIONS (Y-AXIS = DATES, X-AXIS = TIME)
         // ==========================================
@@ -1167,13 +1362,17 @@
         function buildCompactApptCard(appt, isAfterHours = false) {
             const therapist = getTherapistById(appt.therapistId);
             const isAttended = Boolean(appt.attended);
-            const tooltip = `${appt.patientName} | HN: ${appt.hn} | ${appt.diagnosis} | โทร: ${appt.phone} | ${therapist.name}${appt.notes ? ' | หมายเหตุ: ' + appt.notes : ''}`;
+            const period = getPeriodFromSlot(appt.serviceType, appt.timeSlot);
+            const conflictLeave = getStaffLeave(appt.therapistId, appt.date, period);
+            const tooltip = `${appt.patientName} | HN: ${appt.hn} | ${appt.diagnosis} | โทร: ${appt.phone} | ${therapist.name}${conflictLeave ? ' | ⚠️ แจ้งเตือน: ' + therapist.name + ' ลา (' + conflictLeave.reason + ')' : ''}${appt.notes ? ' | หมายเหตุ: ' + appt.notes : ''}`;
 
             let cardClasses = '';
             if (isAttended) {
                 cardClasses = 'border-2 border-emerald-500 bg-emerald-50/90 hover:bg-emerald-100/80 shadow-sm';
+            } else if (conflictLeave) {
+                cardClasses = 'border-2 border-rose-400 bg-rose-50/80 hover:bg-rose-100/70 shadow-sm';
             } else if (isAfterHours) {
-                cardClasses = `border border-amber-300 border-l-4 border-l-amber-500 bg-amber-50/70 hover:bg-amber-100/70`;
+                cardClasses = 'border border-amber-300 border-l-4 border-l-amber-500 bg-amber-50/70 hover:bg-amber-100/70';
             } else {
                 cardClasses = `border ${therapist.border} border-l-4 ${therapist.borderLeft} ${therapist.bgLight} ${therapist.bgHover}`;
             }
@@ -1197,6 +1396,7 @@
                         </div>
                         <div class="flex items-center gap-1 mt-0.5 min-w-0">
                             <span class="text-[10px] font-semibold px-1 rounded ${therapist.badgeBg} ${therapist.badgeText} shrink-0">${therapist.short}</span>
+                            ${conflictLeave ? `<span class="text-[9px] font-bold px-1 rounded bg-rose-600 text-white shrink-0" title="${therapist.name} ลา (${escapeHTML(conflictLeave.reason)})">หมอลา!</span>` : ''}
                             <span class="text-[10px] text-slate-500 truncate">${escapeHTML(appt.diagnosis)}</span>
                         </div>
                     </div>
@@ -1213,13 +1413,12 @@
             const weekDates = getWeekDates(currentMonday);
             const todayISO = formatDateISO(new Date());
             const visibleTherapists = activeFilter === 'all' ? THERAPISTS : THERAPISTS.filter(t => t.id === activeFilter);
-            const maxSlotCapacity = visibleTherapists.length * 2;
 
             // 1. Render Header (X-Axis = Time Slots + Lunch Divider + After-Hours)
             const thead = document.getElementById('scheduleHeader');
             let headerHTML = `
                 <tr class="text-[11px] font-heading font-semibold uppercase tracking-wide border-b border-slate-200">
-                    <th rowspan="2" class="w-36 p-2.5 text-left bg-slate-100/90 text-slate-700 border-r border-slate-200 align-middle">
+                    <th rowspan="2" class="w-40 p-2.5 text-left bg-slate-100/90 text-slate-700 border-r border-slate-200 align-middle">
                         <div class="flex items-center gap-1.5">
                             <i class="fa-regular fa-calendar text-teal-600"></i>
                             <span>วัน / วันที่</span>
@@ -1262,13 +1461,27 @@
                 const holiday = getHolidayName(iso);
                 const isAfterHoursDay = dayIdx >= 1 && dayIdx <= 3;
 
-                // Daily summary counts (respecting active filter)
                 const dayAllAppts = appointments.filter(a =>
                     a.date === iso &&
                     (activeFilter === 'all' || a.therapistId === activeFilter)
                 );
                 const dayTotal = dayAllAppts.length;
                 const dayAttended = dayAllAppts.filter(a => Boolean(a.attended)).length;
+
+                const dayLeaves = getDayLeaves(iso).filter(l =>
+                    activeFilter === 'all' || l.therapistId === activeFilter
+                );
+
+                let leaveBadgesHTML = '';
+                if (!holiday && dayLeaves.length > 0) {
+                    leaveBadgesHTML = `<div class="mt-1.5 space-y-0.5">` + dayLeaves.map(l => {
+                        const t = getTherapistById(l.therapistId);
+                        const pLabel = LEAVE_PERIOD_LABELS[l.period] || l.period;
+                        return `<div class="px-1.5 py-0.5 rounded bg-rose-100/90 text-rose-800 border border-rose-200 text-[10px] font-semibold leading-tight truncate" title="${t.name} ลา${pLabel} (${escapeHTML(l.reason)})">
+                            <i class="fa-solid fa-user-slash text-[9px] mr-0.5"></i>${t.short}: ${pLabel}
+                        </div>`;
+                    }).join('') + `</div>`;
+                }
 
                 const rowBg = holiday
                     ? 'bg-rose-50/35'
@@ -1293,11 +1506,11 @@
                         </div>
                         ${holiday
                             ? `<span class="inline-block mt-1.5 px-1.5 py-0.5 rounded bg-rose-600 text-white text-[10px] font-medium leading-tight">${escapeHTML(holiday)}</span>`
-                            : `<div class="mt-2 flex flex-wrap items-center gap-1">
+                            : `<div class="mt-1.5 flex flex-wrap items-center gap-1">
                                    <span class="px-1.5 py-0.5 rounded-md text-[10px] font-semibold ${dayTotal > 0 && dayAttended === dayTotal ? 'bg-emerald-100 text-emerald-800 border border-emerald-300' : 'bg-slate-100 text-slate-600'}">
                                        มาแล้ว ${dayAttended}/${dayTotal}
                                    </span>
-                               </div>`
+                               </div>${leaveBadgesHTML}`
                         }
                     </td>
                 `;
@@ -1330,30 +1543,62 @@
                             return (order[a.therapistId] ?? 9) - (order[b.therapistId] ?? 9);
                         });
 
-                    // Find first therapist with available capacity (< 2) for quick-add prefill
-                    let prefillTherapist = activeFilter !== 'all' ? activeFilter : 'af';
-                    if (activeFilter === 'all') {
-                        const avail = THERAPISTS.find(t => slotAppts.filter(a => a.therapistId === t.id).length < 2);
-                        if (avail) prefillTherapist = avail.id;
-                    }
+                    const onLeaveTherapists = visibleTherapists
+                        .map(t => ({ therapist: t, leave: getStaffLeave(t.id, iso, slot.period) }))
+                        .filter(x => x.leave);
 
-                    let cellHTML = `<td class="p-1.5 border-r border-slate-200">`;
+                    const availableTherapists = visibleTherapists.filter(t => !getStaffLeave(t.id, iso, slot.period));
+
+                    const bookableTherapist = availableTherapists.find(t =>
+                        appointments.filter(a =>
+                            a.serviceType === 'regular' &&
+                            a.date === iso &&
+                            a.timeSlot === slot.id &&
+                            a.therapistId === t.id
+                        ).length < 2
+                    );
+
+                    const allOnLeave = availableTherapists.length === 0;
+                    const cellBg = allOnLeave ? 'bg-rose-50/40' : '';
+
+                    let cellHTML = `<td class="p-1.5 border-r border-slate-200 ${cellBg}">`;
                     cellHTML += `<div class="space-y-1.5 min-h-[64px] flex flex-col">`;
 
                     slotAppts.forEach(appt => {
                         cellHTML += buildCompactApptCard(appt, false);
                     });
 
-                    if (slotAppts.length < maxSlotCapacity) {
+                    if (allOnLeave) {
+                        const leaveLabel = visibleTherapists.length === 1
+                            ? `${visibleTherapists[0].short} ลา (${escapeHTML(onLeaveTherapists[0].leave.reason)})`
+                            : 'เจ้าหน้าที่ลาครบ (งดรับนัด)';
                         cellHTML += `
-                            <button onclick="openBookingModal({ serviceType: 'regular', date: '${iso}', timeSlot: '${slot.id}', therapistId: '${prefillTherapist}' })"
-                                class="no-print mt-auto w-full py-1 px-2 rounded-lg border border-dashed border-slate-200 hover:border-teal-400 hover:bg-teal-50/60 text-[11px] text-slate-400 hover:text-teal-700 font-medium transition flex items-center justify-center gap-1">
-                                <i class="fa-solid fa-plus text-[9px]"></i>
-                                <span>${slotAppts.length === 0 ? 'ว่าง' : 'เพิ่ม'}</span>
-                            </button>
+                            <div class="mt-auto w-full py-2 px-1.5 rounded-lg border border-dashed border-rose-300 bg-rose-50/80 text-[10px] text-rose-600 font-semibold text-center leading-tight flex flex-col items-center justify-center gap-0.5">
+                                <i class="fa-solid fa-ban text-xs"></i>
+                                <span>${leaveLabel}</span>
+                            </div>
                         `;
                     } else {
-                        cellHTML += `<div class="text-center text-[10px] text-rose-500 font-semibold py-0.5">เต็ม</div>`;
+                        if (onLeaveTherapists.length > 0 && activeFilter === 'all') {
+                            const names = onLeaveTherapists.map(x => x.therapist.short).join(', ');
+                            cellHTML += `
+                                <div class="px-1.5 py-0.5 rounded bg-rose-50 border border-rose-200/80 text-[9px] text-rose-600 font-medium text-center truncate" title="เจ้าหน้าที่ลา: ${names}">
+                                    <i class="fa-solid fa-user-slash mr-0.5"></i>ลา: ${names}
+                                </div>
+                            `;
+                        }
+
+                        if (bookableTherapist) {
+                            cellHTML += `
+                                <button onclick="openBookingModal({ serviceType: 'regular', date: '${iso}', timeSlot: '${slot.id}', therapistId: '${bookableTherapist.id}' })"
+                                    class="no-print mt-auto w-full py-1 px-2 rounded-lg border border-dashed border-slate-200 hover:border-teal-400 hover:bg-teal-50/60 text-[11px] text-slate-400 hover:text-teal-700 font-medium transition flex items-center justify-center gap-1">
+                                    <i class="fa-solid fa-plus text-[9px]"></i>
+                                    <span>${slotAppts.length === 0 ? 'ว่าง' : 'เพิ่ม'}</span>
+                                </button>
+                            `;
+                        } else {
+                            cellHTML += `<div class="mt-auto text-center text-[10px] text-rose-500 font-semibold py-0.5">เต็ม</div>`;
+                        }
                     }
 
                     cellHTML += `</div></td>`;
@@ -1388,7 +1633,12 @@
                     const ahCount = ahAllAppts.length;
                     const isFull = ahCount >= 4;
 
-                    // Find next available slot 1..4
+                    const ahOnLeave = visibleTherapists
+                        .map(t => ({ therapist: t, leave: getStaffLeave(t.id, iso, 'after_hours') }))
+                        .filter(x => x.leave);
+                    const ahAvailable = visibleTherapists.filter(t => !getStaffLeave(t.id, iso, 'after_hours'));
+                    const ahAllOnLeave = ahAvailable.length === 0;
+
                     let nextSlot = 1;
                     for (let s = 1; s <= 4; s++) {
                         if (!ahAllAppts.some(a => Number(a.afterHoursSlot) === s)) {
@@ -1397,23 +1647,41 @@
                         }
                     }
 
-                    bodyHTML += `<td class="p-1.5 bg-amber-50/25">`;
+                    bodyHTML += `<td class="p-1.5 ${ahAllOnLeave ? 'bg-rose-50/40' : 'bg-amber-50/25'}">`;
                     bodyHTML += `<div class="space-y-1.5 min-h-[64px] flex flex-col">`;
 
                     ahVisibleAppts.forEach(appt => {
                         bodyHTML += buildCompactApptCard(appt, true);
                     });
 
-                    if (!isFull) {
+                    if (ahAllOnLeave) {
+                        const leaveLabel = visibleTherapists.length === 1
+                            ? `${visibleTherapists[0].short} งดนอกเวลา`
+                            : 'เจ้าหน้าที่ลาครบ (งดรับนัด)';
                         bodyHTML += `
-                            <button onclick="openBookingModal({ serviceType: 'after_hours', date: '${iso}', afterHoursSlot: ${nextSlot}, therapistId: '${activeFilter === 'all' ? 'af' : activeFilter}' })"
+                            <div class="mt-auto w-full py-2 px-1.5 rounded-lg border border-dashed border-rose-300 bg-rose-50/80 text-[10px] text-rose-600 font-semibold text-center leading-tight flex flex-col items-center justify-center gap-0.5">
+                                <i class="fa-solid fa-ban text-xs"></i>
+                                <span>${leaveLabel}</span>
+                            </div>
+                        `;
+                    } else if (!isFull) {
+                        if (ahOnLeave.length > 0 && activeFilter === 'all') {
+                            const names = ahOnLeave.map(x => x.therapist.short).join(', ');
+                            bodyHTML += `
+                                <div class="px-1.5 py-0.5 rounded bg-rose-50 border border-rose-200/80 text-[9px] text-rose-600 font-medium text-center truncate">
+                                    <i class="fa-solid fa-user-slash mr-0.5"></i>ลา: ${names}
+                                </div>
+                            `;
+                        }
+                        bodyHTML += `
+                            <button onclick="openBookingModal({ serviceType: 'after_hours', date: '${iso}', afterHoursSlot: ${nextSlot}, therapistId: '${ahAvailable[0].id}' })"
                                 class="no-print mt-auto w-full py-1 px-2 rounded-lg border border-dashed border-amber-300 hover:border-amber-500 hover:bg-amber-50 text-[11px] text-amber-700/80 hover:text-amber-900 font-medium transition flex items-center justify-center gap-1">
                                 <i class="fa-solid fa-plus text-[9px]"></i>
                                 <span>นอกเวลา (${ahCount}/4)</span>
                             </button>
                         `;
                     } else {
-                        bodyHTML += `<div class="text-center text-[10px] text-rose-600 font-semibold py-0.5 bg-rose-50 rounded">เต็ม (4/4)</div>`;
+                        bodyHTML += `<div class="mt-auto text-center text-[10px] text-rose-600 font-semibold py-0.5 bg-rose-50 rounded">เต็ม (4/4)</div>`;
                     }
 
                     bodyHTML += `</div></td>`;
@@ -1424,13 +1692,68 @@
 
             tbody.innerHTML = bodyHTML;
         }
+        function updateFormTherapistLeaveUI() {
+            const dateVal = document.getElementById('formDate').value;
+            const serviceType = document.getElementById('formServiceType').value;
+            const timeSlot = document.getElementById('formTimeSlot').value;
+            const period = getPeriodFromSlot(serviceType, timeSlot);
+            const leaveWarnEl = document.getElementById('formLeaveWarning');
+            leaveWarnEl.classList.add('hidden');
 
-        // ==========================================
-        // 6. NAVIGATION, FILTER & ATTENDANCE ACTIONS
-        // ==========================================
-        function changeWeek(delta) {
-            currentMonday.setDate(currentMonday.getDate() + (delta * 7));
-            renderAll();
+            const checkedRadio = document.querySelector('input[name="formTherapist"]:checked');
+            const selectedId = checkedRadio ? checkedRadio.value : 'af';
+
+            THERAPISTS.forEach(t => {
+                const leave = dateVal ? getStaffLeave(t.id, dateVal, period) : null;
+                const badge = document.getElementById(`therapistLeaveBadge-${t.id}`);
+                const card = document.getElementById(`therapistCard-${t.id}`);
+                if (!badge || !card) return;
+
+                if (leave) {
+                    badge.textContent = `ลา (${leave.reason})`;
+                    badge.classList.remove('hidden');
+                    card.classList.add('opacity-60', 'bg-rose-50/60', 'border-rose-300');
+                } else {
+                    badge.classList.add('hidden');
+                    card.classList.remove('opacity-60', 'bg-rose-50/60', 'border-rose-300');
+                }
+            });
+
+            if (dateVal) {
+                const selectedLeave = getStaffLeave(selectedId, dateVal, period);
+                if (selectedLeave) {
+                    const tName = getTherapistById(selectedId).name;
+                    const pLabel = LEAVE_PERIOD_LABELS[selectedLeave.period] || selectedLeave.period;
+                    leaveWarnEl.textContent = `⚠️ ${tName} ลา${pLabel} (${selectedLeave.reason}) ในวัน/เวลานี้ ไม่สามารถลงนัดได้ กรุณาเลือกนักกายภาพท่านอื่นหรือเปลี่ยนวัน`;
+                    leaveWarnEl.classList.remove('hidden');
+                }
+            }
+        }
+
+        function onFormDateChange() {
+            const dateVal = document.getElementById('formDate').value;
+            const serviceType = document.getElementById('formServiceType').value;
+            const warningEl = document.getElementById('formDateWarning');
+            warningEl.classList.add('hidden');
+
+            if (dateVal) {
+                const holiday = getHolidayName(dateVal);
+                const d = parseDateISO(dateVal);
+                const dayOfWeek = d.getDay();
+
+                if (holiday) {
+                    warningEl.textContent = `วันหยุดราชการ (${holiday}) ไม่สามารถลงนัดได้`;
+                    warningEl.classList.remove('hidden');
+                } else if (dayOfWeek === 0 || dayOfWeek === 6) {
+                    warningEl.textContent = 'วันเสาร์-อาทิตย์ ปิดทำการ';
+                    warningEl.classList.remove('hidden');
+                } else if (serviceType === 'after_hours' && (dayOfWeek === 1 || dayOfWeek === 5)) {
+                    warningEl.textContent = 'คลินิกนอกเวลาเปิดเฉพาะวันอังคาร พุธ และพฤหัสบดี เท่านั้น';
+                    warningEl.classList.remove('hidden');
+                }
+            }
+
+            updateFormTherapistLeaveUI();
         }
 
         function goToToday() {
@@ -1681,6 +2004,16 @@
                 return;
             }
 
+            // ตรวจสอบวันลาเจ้าหน้าที่ (บล็อกการลงนัดหากเจ้าหน้าที่ลาในช่วงเวลานั้น)
+            const period = getPeriodFromSlot(serviceType, timeSlot);
+            const staffLeave = getStaffLeave(therapistId, date, period);
+            if (staffLeave) {
+                const tName = getTherapistById(therapistId).name;
+                const pLabel = LEAVE_PERIOD_LABELS[staffLeave.period] || staffLeave.period;
+                showFormError(`ไม่สามารถลงนัดได้ เนื่องจาก ${tName} ลา${pLabel} (${staffLeave.reason}) กรุณาเลือกนักกายภาพบำบัดท่านอื่นหรือเปลี่ยนวัน/เวลา`);
+                return;
+            }
+
             if (serviceType === 'after_hours') {
                 if (dayOfWeek === 1 || dayOfWeek === 5) {
                     showFormError('คลินิกนอกเวลาเปิดให้บริการเฉพาะวันอังคาร พุธ และพฤหัสบดี เท่านั้น');
@@ -1878,6 +2211,169 @@
             closeBookingModal();
             renderAll();
             showToast('ยกเลิกนัดหมายเรียบร้อยแล้ว', 'info');
+        }
+
+        // ==========================================
+        // 7.5 STAFF LEAVE MODAL LOGIC (จัดการวันลาเจ้าหน้าที่)
+        // ==========================================
+        function openLeaveModal() {
+            const todayISO = formatDateISO(new Date());
+            const startInput = document.getElementById('leaveStartDate');
+            const endInput = document.getElementById('leaveEndDate');
+            if (!startInput.value) startInput.value = todayISO;
+            if (!endInput.value) endInput.value = startInput.value;
+            renderLeaveList(activeLeaveTab || 'all');
+            document.getElementById('leaveModal').classList.remove('hidden');
+        }
+
+        function closeLeaveModal() {
+            document.getElementById('leaveModal').classList.add('hidden');
+        }
+
+        function syncLeaveEndDate() {
+            const startVal = document.getElementById('leaveStartDate').value;
+            const endInput = document.getElementById('leaveEndDate');
+            if (startVal && (!endInput.value || endInput.value < startVal)) {
+                endInput.value = startVal;
+            }
+        }
+
+        function handleAddStaffLeave(e) {
+            e.preventDefault();
+            const therapistSel = document.getElementById('leaveTherapist').value;
+            const period = document.getElementById('leavePeriod').value;
+            const startDate = document.getElementById('leaveStartDate').value;
+            const endDate = document.getElementById('leaveEndDate').value;
+            const reason = document.getElementById('leaveReason').value.trim();
+
+            if (!startDate || !endDate || !reason) return;
+            if (endDate < startDate) {
+                showToast('วันที่สิ้นสุดต้องไม่น้อยกว่าวันที่เริ่มต้น', 'error');
+                return;
+            }
+
+            const targetTherapists = therapistSel === 'all' ? THERAPISTS.map(t => t.id) : [therapistSel];
+            const startD = parseDateISO(startDate);
+            const endD = parseDateISO(endDate);
+
+            const diffDays = Math.round((endD - startD) / (1000 * 60 * 60 * 24)) + 1;
+            if (diffDays > 60) {
+                showToast('กรุณาระบุช่วงวันลาไม่เกิน 60 วันต่อครั้ง', 'error');
+                return;
+            }
+
+            let addedCount = 0;
+            let affectedApptsCount = 0;
+
+            for (let d = new Date(startD); d <= endD; d.setDate(d.getDate() + 1)) {
+                const dayOfWeek = d.getDay();
+                if (dayOfWeek === 0 || dayOfWeek === 6) continue;
+                const iso = formatDateISO(d);
+
+                targetTherapists.forEach(tId => {
+                    staffLeaves = staffLeaves.filter(l => !(l.therapistId === tId && l.date === iso && l.period === period));
+                    staffLeaves.push({
+                        id: 'lv-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+                        therapistId: tId,
+                        date: iso,
+                        period,
+                        reason
+                    });
+                    addedCount++;
+
+                    const conflicts = appointments.filter(a => {
+                        if (a.therapistId !== tId || a.date !== iso) return false;
+                        const aPeriod = getPeriodFromSlot(a.serviceType, a.timeSlot);
+                        return period === 'all_day' || period === aPeriod;
+                    });
+                    affectedApptsCount += conflicts.length;
+                });
+            }
+
+            if (addedCount === 0) {
+                showToast('ช่วงวันที่เลือกตรงกับวันเสาร์-อาทิตย์ทั้งหมด', 'info');
+                return;
+            }
+
+            saveStaffLeaves(true);
+            document.getElementById('leaveReason').value = '';
+            renderLeaveList(activeLeaveTab);
+            renderAll();
+
+            if (affectedApptsCount > 0) {
+                showToast(`บันทึกวันลาแล้ว (พบ ${affectedApptsCount} เคสที่นัดไว้ก่อนหน้า กรุณาตรวจสอบและเลื่อนนัด)`, 'info');
+            } else {
+                showToast(`บันทึกวันลาเรียบร้อยแล้ว (${addedCount} รายการ)`, 'success');
+            }
+        }
+
+        function deleteStaffLeave(leaveId) {
+            staffLeaves = staffLeaves.filter(l => l.id !== leaveId);
+            saveStaffLeaves(true);
+            renderLeaveList(activeLeaveTab);
+            renderAll();
+            showToast('ลบรายการวันลาเรียบร้อยแล้ว', 'info');
+        }
+
+        function jumpToLeaveWeek(isoDate) {
+            currentMonday = getMondayOfWeek(parseDateISO(isoDate));
+            closeLeaveModal();
+            renderAll();
+        }
+
+        function renderLeaveList(tab) {
+            activeLeaveTab = tab || 'all';
+            ['all', 'af', 'john', 'bama'].forEach(key => {
+                const el = document.getElementById(`leaveTab-${key}`);
+                if (!el) return;
+                if (key === activeLeaveTab) {
+                    el.className = 'px-3 py-1 rounded-xl text-xs font-semibold bg-amber-600 text-white shadow-sm transition';
+                } else {
+                    el.className = 'px-3 py-1 rounded-xl text-xs font-medium bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 transition';
+                }
+            });
+
+            const list = staffLeaves
+                .filter(l => activeLeaveTab === 'all' || l.therapistId === activeLeaveTab)
+                .sort((a, b) => b.date.localeCompare(a.date));
+
+            const container = document.getElementById('leaveListContainer');
+            if (list.length === 0) {
+                container.innerHTML = `<div class="py-10 text-center text-sm text-slate-400">ยังไม่มีรายการวันลาเจ้าหน้าที่ในหมวดหมู่นี้</div>`;
+                return;
+            }
+
+            container.innerHTML = list.map(item => {
+                const d = parseDateISO(item.date);
+                const t = getTherapistById(item.therapistId);
+                const pLabel = LEAVE_PERIOD_LABELS[item.period] || item.period;
+                return `
+                    <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-amber-50/50 border border-amber-200/80">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <span class="w-10 h-10 rounded-xl bg-amber-100 text-amber-800 font-heading font-bold text-sm flex flex-col items-center justify-center shrink-0">
+                                <span>${d.getDate()}</span>
+                                <span class="text-[10px] font-normal leading-none">${THAI_MONTHS_SHORT[d.getMonth()]}</span>
+                            </span>
+                            <div class="min-w-0">
+                                <div class="flex items-center gap-1.5 flex-wrap">
+                                    <span class="px-2 py-0.5 rounded ${t.badgeBg} ${t.badgeText} text-xs font-bold">${t.name}</span>
+                                    <span class="px-1.5 py-0.5 rounded bg-rose-100 text-rose-700 text-[10px] font-bold">ลา${pLabel}</span>
+                                    <span class="text-xs font-semibold text-slate-700 truncate">${escapeHTML(item.reason)}</span>
+                                </div>
+                                <div class="text-xs text-slate-500 mt-0.5">${formatThaiDateFull(d)}</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <button onclick="jumpToLeaveWeek('${item.date}')" class="px-2.5 py-1.5 rounded-lg bg-white hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-medium transition">
+                                ดูสัปดาห์นี้
+                            </button>
+                            <button onclick="deleteStaffLeave('${item.id}')" class="w-8 h-8 rounded-lg bg-white hover:bg-rose-600 hover:text-white text-slate-400 border border-slate-200 flex items-center justify-center transition" title="ลบวันลานี้">
+                                <i class="fa-regular fa-trash-can text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
         }
 
         // ==========================================
@@ -2226,7 +2722,8 @@
                 appointments,
                 patients,
                 customHolidays,
-                hiddenHolidays
+                hiddenHolidays,
+                staffLeaves
             }, null, 2);
             const blob = new Blob([dataStr], { type: 'application/json' });
             const url = URL.createObjectURL(blob);
@@ -2273,9 +2770,13 @@
                     if (Array.isArray(parsed.hiddenHolidays)) {
                         hiddenHolidays = parsed.hiddenHolidays;
                     }
+                    if (Array.isArray(parsed.staffLeaves)) {
+                        staffLeaves = parsed.staffLeaves;
+                    }
                     hasLoadedFromCloud = true;
                     savePatients(false);
                     saveHolidays(false);
+                    saveStaffLeaves(false);
                     saveAppointments(true);
                     renderAll();
                     closeBackupModal();
@@ -2401,6 +2902,10 @@
                 hiddenHolidays = data.hiddenHolidays;
                 localStorage.setItem(HIDDEN_HOLIDAYS_STORAGE_KEY, JSON.stringify(hiddenHolidays));
             }
+            if (Array.isArray(data.staffLeaves)) {
+                staffLeaves = data.staffLeaves;
+                localStorage.setItem(STAFF_LEAVES_STORAGE_KEY, JSON.stringify(staffLeaves));
+            }
             hasLoadedFromCloud = true;
             lastSyncedTime = new Date();
             updateOnlineStatusUI();
@@ -2457,7 +2962,8 @@
                         appointments: payloadAppointments,
                         patients,
                         customHolidays: customHolidaysArray,
-                        hiddenHolidays
+                        hiddenHolidays,
+                        staffLeaves
                     })
                 });
                 const data = await res.json();
